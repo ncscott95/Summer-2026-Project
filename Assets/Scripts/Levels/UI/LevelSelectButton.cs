@@ -5,6 +5,7 @@ public class LevelSelectButton : MonoBehaviour
 {
     [Header("UI Elements")]
     [SerializeField] private TextMeshProUGUI _levelNameText;
+    [SerializeField] private TextMeshProUGUI _levelScoreText;
 
     private LevelData _levelData;
 
@@ -19,6 +20,7 @@ public class LevelSelectButton : MonoBehaviour
         }
 
         _levelNameText.text = _levelData.LevelName;
+        _levelScoreText.text = "Highscore: " + GameManager.Instance.SaveData.GetHighscore(_levelData.LevelId);
     }
 
     public void OnButtonClick()

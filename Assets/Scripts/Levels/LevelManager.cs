@@ -35,7 +35,9 @@ public class LevelManager : Singleton<LevelManager>
 
     public void CompleteLevel()
     {
-        _levelCompleteScore.text = ScoringSystem.Instance.CurrentScore.ToString();
+        int score = ScoringSystem.Instance.CurrentScore;
+        GameManager.Instance.SaveData.SaveCurrentHighscore(score);
+        _levelCompleteScore.text = score.ToString();
         _levelCompleteScreen.SetActive(true);
         RopeDartVisualManager.Instance.SetIsAnimating(false);
     }
