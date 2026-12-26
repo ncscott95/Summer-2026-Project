@@ -1,0 +1,715 @@
+fileFormatVersion: 2
+guid: cfc8528095205734c997a64060e1e804
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: 7967660231067323126
+    second: UI-Rope-Status_0
+  - first:
+      213: 4433254081987591664
+    second: UI-Rope-Status_1
+  - first:
+      213: -7102947794613972469
+    second: UI-Rope-Status_2
+  - first:
+      213: -1669389441137363926
+    second: UI-Rope-Status_3
+  - first:
+      213: 1650097666181322947
+    second: UI-Rope-Status_4
+  - first:
+      213: -1337208629457686301
+    second: UI-Rope-Status_5
+  - first:
+      213: -7150693426181038609
+    second: UI-Rope-Status_6
+  - first:
+      213: -5133564940676573571
+    second: UI-Rope-Status_7
+  - first:
+      213: 7624353128248474086
+    second: UI-Rope-Status_8
+  - first:
+      213: -3556098246902812804
+    second: UI-Rope-Status_9
+  - first:
+      213: 355991127998560730
+    second: UI-Rope-Status_10
+  - first:
+      213: 205961631666296447
+    second: UI-Rope-Status_11
+  - first:
+      213: -5711650014857339897
+    second: UI-Rope-Status_12
+  - first:
+      213: -2216988417756167226
+    second: UI-Rope-Status_13
+  - first:
+      213: -8158193027978371826
+    second: UI-Rope-Status_14
+  - first:
+      213: 5285120943705731735
+    second: UI-Rope-Status_15
+  - first:
+      213: -3712601671450423997
+    second: UI-Rope-Status_16
+  - first:
+      213: 8970539395134128044
+    second: UI-Rope-Status_17
+  - first:
+      213: -881197983382330105
+    second: UI-Rope-Status_18
+  - first:
+      213: -7123169613046459361
+    second: UI-Rope-Status_19
+  - first:
+      213: 255951066853562115
+    second: UI-Rope-Status_20
+  - first:
+      213: -2192443454794199479
+    second: UI-Rope-Status_21
+  - first:
+      213: -5134675292072745925
+    second: UI-Rope-Status_22
+  - first:
+      213: -1319172309991667149
+    second: UI-Rope-Status_23
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 0
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 1
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 100
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 0
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: WebGL
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: UI-Rope-Status_Base
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 111
+        width: 84
+        height: 17
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6fa46c304c0d29e60800000000000000
+      internalID: 7967660231067323126
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: UI-Rope-Status_Glow-L
+      rect:
+        serializedVersion: 2
+        x: 1
+        y: 95
+        width: 28
+        height: 15
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0fdbbe36915168d30800000000000000
+      internalID: 4433254081987591664
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: UI-Rope-Status_Glow-M
+      rect:
+        serializedVersion: 2
+        x: 30
+        y: 95
+        width: 24
+        height: 15
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b02d3e32d924d6d90800000000000000
+      internalID: -7102947794613972469
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: UI-Rope-Status_Glow-R
+      rect:
+        serializedVersion: 2
+        x: 55
+        y: 95
+        width: 28
+        height: 15
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a243839e52325d8e0800000000000000
+      internalID: -1669389441137363926
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: UI-Rope-Status_Dragon-L
+      rect:
+        serializedVersion: 2
+        x: 2
+        y: 68
+        width: 28
+        height: 13
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c7fe7f64c7336aec0800000000000000
+      internalID: -3556098246902812804
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: UI-Rope-Status_DarkDragon-L
+      rect:
+        serializedVersion: 2
+        x: 2
+        y: 56
+        width: 28
+        height: 13
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ad97b877b0cb0f400800000000000000
+      internalID: 355991127998560730
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: UI-Rope-Status_Dragon-M
+      rect:
+        serializedVersion: 2
+        x: 29
+        y: 68
+        width: 26
+        height: 13
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f7654d44309bbd200800000000000000
+      internalID: 205961631666296447
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: UI-Rope-Status_DarkDragon-M
+      rect:
+        serializedVersion: 2
+        x: 29
+        y: 56
+        width: 26
+        height: 13
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 70cd217b2942cb0b0800000000000000
+      internalID: -5711650014857339897
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: UI-Rope-Status_Dragon-R
+      rect:
+        serializedVersion: 2
+        x: 54
+        y: 68
+        width: 28
+        height: 13
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6c30d78b7ccab31e0800000000000000
+      internalID: -2216988417756167226
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: UI-Rope-Status_DarkDragon-R
+      rect:
+        serializedVersion: 2
+        x: 54
+        y: 56
+        width: 28
+        height: 13
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e0dd74e3aa648ce80800000000000000
+      internalID: -8158193027978371826
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: UI-Rope-Status_Necklace-L
+      rect:
+        serializedVersion: 2
+        x: 2
+        y: 44
+        width: 28
+        height: 13
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 792be8c1f75885940800000000000000
+      internalID: 5285120943705731735
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: UI-Rope-Status_DarkNecklace-L
+      rect:
+        serializedVersion: 2
+        x: 2
+        y: 32
+        width: 28
+        height: 13
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 34d0da433703a7cc0800000000000000
+      internalID: -3712601671450423997
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: UI-Rope-Status_Necklace-M
+      rect:
+        serializedVersion: 2
+        x: 29
+        y: 44
+        width: 26
+        height: 13
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: caffd9a4d02cd7c70800000000000000
+      internalID: 8970539395134128044
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: UI-Rope-Status_DarkNecklace-M
+      rect:
+        serializedVersion: 2
+        x: 29
+        y: 32
+        width: 26
+        height: 13
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 705a4b75a1b55c3f0800000000000000
+      internalID: -881197983382330105
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: UI-Rope-Status_Necklace-R
+      rect:
+        serializedVersion: 2
+        x: 54
+        y: 44
+        width: 28
+        height: 13
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f1452832afa652d90800000000000000
+      internalID: -7123169613046459361
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: UI-Rope-Status_DarkNecklace-R
+      rect:
+        serializedVersion: 2
+        x: 54
+        y: 32
+        width: 28
+        height: 13
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 30750b3a3225d8300800000000000000
+      internalID: 255951066853562115
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: UI-Rope-Status_Elbow-L
+      rect:
+        serializedVersion: 2
+        x: 2
+        y: 20
+        width: 28
+        height: 13
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 94e8cde3b40e291e0800000000000000
+      internalID: -2192443454794199479
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: UI-Rope-Status_Elbow-M
+      rect:
+        serializedVersion: 2
+        x: 29
+        y: 20
+        width: 26
+        height: 13
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b34670bc608fdb8b0800000000000000
+      internalID: -5134675292072745925
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: UI-Rope-Status_Elbow-R
+      rect:
+        serializedVersion: 2
+        x: 54
+        y: 20
+        width: 28
+        height: 13
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 33a4a69f5cb51bde0800000000000000
+      internalID: -1319172309991667149
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: UI-Rope-Status_Empty-L
+      rect:
+        serializedVersion: 2
+        x: 2
+        y: 80
+        width: 28
+        height: 13
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: dac883c72b0cd2f4383c19a1440bdee6
+      internalID: -1878267448
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: UI-Rope-Status_Empty-M
+      rect:
+        serializedVersion: 2
+        x: 29
+        y: 80
+        width: 26
+        height: 13
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 5de490ff751c00342b7e9c6e1d224f2c
+      internalID: -725262051
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: UI-Rope-Status_Empty-R
+      rect:
+        serializedVersion: 2
+        x: 54
+        y: 80
+        width: 28
+        height: 13
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: fbe02a6095e5b5e4cb7671e566d2963c
+      internalID: -153152992
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: 359350a93dfa6b24c9d97cf0a04a75cc
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      Empty-: -725262051
+      UI-Rope-Status_24: 968549634
+      UI-Rope-Status_4: 1650097666181322947
+      UI-Rope-Status_5: -1337208629457686301
+      UI-Rope-Status_6: -7150693426181038609
+      UI-Rope-Status_7: -5133564940676573571
+      UI-Rope-Status_8: 7624353128248474086
+      UI-Rope-Status_Base: 7967660231067323126
+      UI-Rope-Status_DarkDragon-L: 355991127998560730
+      UI-Rope-Status_DarkDragon-M: -5711650014857339897
+      UI-Rope-Status_DarkDragon-R: -8158193027978371826
+      UI-Rope-Status_DarkNecklace-L: -3712601671450423997
+      UI-Rope-Status_DarkNecklace-M: -881197983382330105
+      UI-Rope-Status_DarkNecklace-R: 255951066853562115
+      UI-Rope-Status_Dragon-L: -3556098246902812804
+      UI-Rope-Status_Dragon-M: 205961631666296447
+      UI-Rope-Status_Dragon-R: -2216988417756167226
+      UI-Rope-Status_Elbow-L: -2192443454794199479
+      UI-Rope-Status_Elbow-M: -5134675292072745925
+      UI-Rope-Status_Elbow-R: -1319172309991667149
+      UI-Rope-Status_Empty-L: -1878267448
+      UI-Rope-Status_Empty-M: -725262051
+      UI-Rope-Status_Empty-R: -153152992
+      UI-Rope-Status_Glow-L: 4433254081987591664
+      UI-Rope-Status_Glow-M: -7102947794613972469
+      UI-Rope-Status_Glow-R: -1669389441137363926
+      UI-Rope-Status_Necklace-L: 5285120943705731735
+      UI-Rope-Status_Necklace-M: 8970539395134128044
+      UI-Rope-Status_Necklace-R: -7123169613046459361
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

@@ -2,47 +2,39 @@ using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.UI;
 using TMPro;
+using System.Linq;
 
 public class RopeDartStatusUI : Singleton<RopeDartStatusUI>
 {
     [SerializeField] private GameObject _barSegmentContainer;
+    [SerializeField] private GameObject _glowContainer;
+    [SerializeField] private RopeDartCapsuleData _capsuleData;
+
+    private List<Image> _bindingImages = new List<Image>();
+    private List<Image> _glowImages = new List<Image>();
+
+    // Debug text fields
     [SerializeField] private TextMeshProUGUI _bindingStackText;
     [SerializeField] private TextMeshProUGUI _stateText;
     [SerializeField] private TextMeshProUGUI _unitCostText;
-
-    public readonly Dictionary<string, Color32> BindingToColorLookup = new Dictionary<string, Color32>
-    {
-        { "Idle",           new Color32(64, 64, 64, 255) },
-        { "Spin",           new Color32(255, 0, 0, 255) },
-        { "Cast",           new Color32(0, 255, 0, 255) },
-        { "Retrieve",       new Color32(0, 0, 255, 255) },
-        { "Dragon",         new Color32(255, 255, 0, 255) },
-        { "D Dragon",       new Color32(128, 128, 0, 255) },
-        { "Necklace",       new Color32(255, 0, 255, 255) },
-        { "D Necklace",     new Color32(128, 0, 128, 255) },
-        { "Scorpion",       new Color32(0, 255, 255, 255) },
-        { "D Scorpion",     new Color32(0, 128, 128, 255) },
-        { "Belt",           new Color32(255, 255, 255, 255) },
-        { "D Belt",         new Color32(128, 128, 128, 255) },
-    };
-
-    private List<Image> _bindingImages = new List<Image>();
-    private Color32 _slackColor = new Color32(64, 64, 64, 255);
 
     public override void Awake()
     {
         base.Awake();
 
-        if (_barSegmentContainer != null) _bindingImages = new List<Image>(_barSegmentContainer.GetComponentsInChildren<Image>());
+        _bindingImages = new List<Image>(_barSegmentContainer.GetComponentsInChildren<Image>()
+                                         .Where(img => img.gameObject != _barSegmentContainer).ToArray());
+        _glowImages = new List<Image>(_glowContainer.GetComponentsInChildren<Image>()
+                                         .Where(img => img.gameObject != _glowContainer).ToArray());
+        Debug.Log($"Found {_glowImages.Count} glow images.");
     }
 
     void Update()
     {
-        UpdateStatusUI();
-        if (_bindingStackText != null) _bindingStackText.text = $"Binding: {BindingStack.Instance.CurrentBindingsToString()}";
-        string stateText = $"State: S:{(RopeDartManager.Instance.IsLeadSide ? "L" : "A")}";
-        if (_stateText != null) _stateText.text = stateText;
-        if (_unitCostText != null) _unitCostText.text = $"Unit Cost: {BindingStack.Instance.GetAllTotalUnitCost()}/{BindingStack.MaxAllBindUnits}";
+        // if (_bindingStackText != null) _bindingStackText.text = $"Binding: {BindingStack.Instance.CurrentBindingsToString()}";
+        // string stateText = $"State: S:{(RopeDartManager.Instance.IsLeadSide ? "L" : "A")}";
+        // if (_stateText != null) _stateText.text = stateText;
+        // if (_unitCostText != null) _unitCostText.text = $"Unit Cost: {BindingStack.Instance.GetAllTotalUnitCost()}/{BindingStack.MaxAllBindUnits}";
     }
 
     public void UpdateStatusUI()
@@ -51,20 +43,27 @@ public class RopeDartStatusUI : Singleton<RopeDartStatusUI>
 
         foreach (BindingStackElement binding in BindingStack.Instance.AllCurrentBindings)
         {
-            // set the next binding.UnitCost segments to the color of the binding
             for (int i = 0; i < binding.UnitCost; i++)
             {
                 if (segmentIndex >= _bindingImages.Count) break;
 
-                _bindingImages[segmentIndex].color = BindingToColorLookup[binding.NodeId];
+                _bindingImages[segmentIndex].sprite = _capsuleData.GetSprite(binding.NodeId, segmentIndex);
                 segmentIndex++;
             }
         }
 
-        // set the remaining segments to the slack color
         for (int i = segmentIndex; i < _bindingImages.Count; i++)
         {
-            _bindingImages[i].color = _slackColor;
+            _bindingImages[i].sprite = _capsuleData.GetSprite("Empty", i);
+        }
+
+        // subtract 1 from binding stack indices because binding stack always starts with idle at index 0
+        int glowStartIndex = BindingStack.Instance.PrimedBindingRange.start - 1;
+        int glowEndIndex = BindingStack.Instance.PrimedBindingRange.end - 1;
+
+        for (int i = 0; i < _glowImages.Count; i++)
+        {
+            _glowImages[i].enabled = i >= glowStartIndex && i <= glowEndIndex;
         }
     }
 }

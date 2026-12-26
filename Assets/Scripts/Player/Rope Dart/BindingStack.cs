@@ -55,6 +55,7 @@ public class BindingStack : Singleton<BindingStack>
                 {
                     // Debug.Log($"Using connection {connection.Nickname} from binding {lastBindingId} with input {bindingInput}.");
                     OnSuccessfulGraphConnection(connection);
+                    RopeDartStatusUI.Instance.UpdateStatusUI();
                     return connection;
                 }
             }
@@ -65,7 +66,7 @@ public class BindingStack : Singleton<BindingStack>
         else
         {
             AllCurrentBindings.Add(new BindingStackElement("Idle", 0));
-
+            RopeDartStatusUI.Instance.UpdateStatusUI();
             return null;
         }
     }
@@ -251,6 +252,7 @@ public class BindingStack : Singleton<BindingStack>
             }
             PrimedBindingRange = (-1, -1);
         }
+        RopeDartStatusUI.Instance.UpdateStatusUI();
     }
 
     public BindingGraphNode GetBindingAtIndex(int index)
@@ -295,6 +297,7 @@ public class BindingStack : Singleton<BindingStack>
     public void ClearBindings()
     {
         AllCurrentBindings.Clear();
+        RopeDartStatusUI.Instance.UpdateStatusUI();
     }
 
     public int GetAllTotalUnitCost()

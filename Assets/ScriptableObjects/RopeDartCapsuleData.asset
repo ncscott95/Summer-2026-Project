@@ -1,0 +1,45 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 2298352d3780ace4c88583b6f9c12ab2, type: 3}
+  m_Name: RopeDartCapsuleData
+  m_EditorClassIdentifier: Assembly-CSharp::RopeDartCapsuleData
+  BindingCapsuleImages:
+  - BindingID: Empty
+    CapsuleSprites:
+    - {fileID: -1878267448, guid: cfc8528095205734c997a64060e1e804, type: 3}
+    - {fileID: -725262051, guid: cfc8528095205734c997a64060e1e804, type: 3}
+    - {fileID: -153152992, guid: cfc8528095205734c997a64060e1e804, type: 3}
+  - BindingID: Dragon
+    CapsuleSprites:
+    - {fileID: -3556098246902812804, guid: cfc8528095205734c997a64060e1e804, type: 3}
+    - {fileID: 205961631666296447, guid: cfc8528095205734c997a64060e1e804, type: 3}
+    - {fileID: -2216988417756167226, guid: cfc8528095205734c997a64060e1e804, type: 3}
+  - BindingID: D Dragon
+    CapsuleSprites:
+    - {fileID: 355991127998560730, guid: cfc8528095205734c997a64060e1e804, type: 3}
+    - {fileID: -5711650014857339897, guid: cfc8528095205734c997a64060e1e804, type: 3}
+    - {fileID: -8158193027978371826, guid: cfc8528095205734c997a64060e1e804, type: 3}
+  - BindingID: Necklace
+    CapsuleSprites:
+    - {fileID: 5285120943705731735, guid: cfc8528095205734c997a64060e1e804, type: 3}
+    - {fileID: 8970539395134128044, guid: cfc8528095205734c997a64060e1e804, type: 3}
+    - {fileID: -7123169613046459361, guid: cfc8528095205734c997a64060e1e804, type: 3}
+  - BindingID: D Necklace
+    CapsuleSprites:
+    - {fileID: -3712601671450423997, guid: cfc8528095205734c997a64060e1e804, type: 3}
+    - {fileID: -881197983382330105, guid: cfc8528095205734c997a64060e1e804, type: 3}
+    - {fileID: 255951066853562115, guid: cfc8528095205734c997a64060e1e804, type: 3}
+  - BindingID: Cast
+    CapsuleSprites:
+    - {fileID: -2192443454794199479, guid: cfc8528095205734c997a64060e1e804, type: 3}
+    - {fileID: -5134675292072745925, guid: cfc8528095205734c997a64060e1e804, type: 3}
+    - {fileID: -1319172309991667149, guid: cfc8528095205734c997a64060e1e804, type: 3}
