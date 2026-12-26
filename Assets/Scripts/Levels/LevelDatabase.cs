@@ -6,7 +6,7 @@ public class LevelDatabase : Singleton<LevelDatabase>
 {
     // 0 = temp, 1 = wood, 2 = fire, 3 = metal, 4 = water, 5 = earth
     private LevelList[] _levelLists = new LevelList[6];
-    private List<string> _regionIds = new List<string>(){ "Temp", "Wood", "Fire", "Metal", "Water", "Earth" };
+    private List<string> _regionIds = new List<string>(){ "Demo", "Wood", "Fire", "Metal", "Water", "Earth" };
 
     public override void Awake()
     {

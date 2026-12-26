@@ -45,7 +45,7 @@ public enum LevelTargetSpawnType
 
 public enum LevelRegion
 {
-    Temp,
+    Demo,
     Wood,
     Fire,
     Metal,

@@ -8,7 +8,7 @@ using UnityEngine;
 
 public class LevelImporter : EditorWindow
 {
-    private const string TempSheetUrl = "https://docs.google.com/spreadsheets/d/1OwenMD1B8AkDwHoDRsbulK0GfOEeZNMCWk1HSKSYCRk/edit?gid=799660637#gid=799660637";
+    private const string DemoSheetUrl = "https://docs.google.com/spreadsheets/d/1OwenMD1B8AkDwHoDRsbulK0GfOEeZNMCWk1HSKSYCRk/edit?gid=799660637#gid=799660637";
     private const string WoodSheetUrl = "https://docs.google.com/spreadsheets/d/1OwenMD1B8AkDwHoDRsbulK0GfOEeZNMCWk1HSKSYCRk/edit?gid=1622219906#gid=1622219906";
     private const string FireSheetUrl = "https://docs.google.com/spreadsheets/d/1OwenMD1B8AkDwHoDRsbulK0GfOEeZNMCWk1HSKSYCRk/edit?gid=1880908761#gid=1880908761";
     private const string MetalSheetUrl = "https://docs.google.com/spreadsheets/d/1OwenMD1B8AkDwHoDRsbulK0GfOEeZNMCWk1HSKSYCRk/edit?gid=1610882434#gid=1610882434";
@@ -29,7 +29,7 @@ public class LevelImporter : EditorWindow
 
         EditorGUILayout.Space();
 
-        _selectedLevelType = (LevelRegion)EditorGUILayout.EnumPopup("Select Level Type", LevelRegion.Temp);
+        _selectedLevelType = (LevelRegion)EditorGUILayout.EnumPopup("Select Level Type", LevelRegion.Demo);
 
         EditorGUILayout.Space();
 
@@ -43,7 +43,7 @@ public class LevelImporter : EditorWindow
     {
         string sheetUrl = _selectedLevelType switch
         {
-            LevelRegion.Temp => TempSheetUrl,
+            LevelRegion.Demo => DemoSheetUrl,
             LevelRegion.Wood => WoodSheetUrl,
             LevelRegion.Fire => FireSheetUrl,
             LevelRegion.Metal => MetalSheetUrl,

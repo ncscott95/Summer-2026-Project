@@ -1,7 +1,7 @@
 {
     "Levels": [
         {
-            "LevelId": "Temp_01",
+            "LevelId": "Demo_01",
             "LevelName": "Basic Targets",
             "LevelTargets": [
                 {
@@ -71,7 +71,7 @@
             ]
         },
         {
-            "LevelId": "Temp_02",
+            "LevelId": "Demo_02",
             "LevelName": "Timed Targets",
             "LevelTargets": [
                 {
