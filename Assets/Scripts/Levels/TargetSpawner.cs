@@ -35,7 +35,12 @@ public class TargetSpawner : MonoBehaviour
         // clear the active target at the hit position
         _activeTargets[targetItem.SpawnPosition + 1] = null;
 
-        if (_currentTargetIndex >= _currentLevelData.LevelTargets.Count)
+        if (IsLastTargetBroken())
+        {
+            LevelManager.Instance.CompleteLevel();
+            return;
+        }
+        else if (_currentTargetIndex >= _currentLevelData.LevelTargets.Count)
         {
             Debug.Log("All targets spawned");
             return;
@@ -63,10 +68,22 @@ public class TargetSpawner : MonoBehaviour
         }
     }
 
+    private bool IsLastTargetBroken()
+    {
+        if (_currentTargetIndex < _currentLevelData.LevelTargets.Count) return false;
+        foreach (LevelTargetItem target in _activeTargets)
+        {
+            if (target != null) return false;
+        }
+        return true;
+    }
+
     private void SpawnTarget(LevelTargetItem targetItem)
     {
         StartCoroutine(InstantiateTargetWithDelay(targetItem, SpawnDelay));
         _currentTargetIndex++;
+
+        Debug.Log($"idx: {_currentTargetIndex}, count: {_currentLevelData.LevelTargets.Count}");
 
         if (_currentTargetIndex >= _currentLevelData.LevelTargets.Count)
         {

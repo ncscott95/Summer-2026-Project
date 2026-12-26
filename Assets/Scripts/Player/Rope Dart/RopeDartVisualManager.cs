@@ -8,6 +8,11 @@ public class RopeDartVisualManager : Singleton<RopeDartVisualManager>
     private string _bufferedBinding = "(Nothing)";
     private string _currentAnimation = "";
 
+    public void SetIsAnimating(bool isAnimating)
+    {
+        _playerAnimator.speed = isAnimating ? 1f : 0f;
+    }
+
     public void SetDarkTrigger()
     {
         _playerAnimator.SetTrigger("IsDark");

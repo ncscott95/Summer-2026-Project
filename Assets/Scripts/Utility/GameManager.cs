@@ -3,6 +3,9 @@ using UnityEngine;
 
 public class GameManager : Singleton<GameManager>
 {
+    public LevelData CurrentLevelData => _currentLevelData;
+    private LevelData _currentLevelData;
+
     public override void Awake()
     {
         base.Awake();
@@ -11,6 +14,7 @@ public class GameManager : Singleton<GameManager>
 
     public void StartGameplayLevel(LevelData levelData)
     {
+        _currentLevelData = levelData;
         StartCoroutine(LoadGameplayLevelCoroutine(levelData));
     }
 
