@@ -26,7 +26,6 @@ public class RopeDartStatusUI : Singleton<RopeDartStatusUI>
                                          .Where(img => img.gameObject != _barSegmentContainer).ToArray());
         _glowImages = new List<Image>(_glowContainer.GetComponentsInChildren<Image>()
                                          .Where(img => img.gameObject != _glowContainer).ToArray());
-        Debug.Log($"Found {_glowImages.Count} glow images.");
     }
 
     void Update()
