@@ -54,7 +54,7 @@ public class SceneLoader : Singleton<SceneLoader>
 // every scene in the build must be added here
 public enum SceneIndex
 {
-    // MainMenu = 0,
-    LevelSelect = 0,
-    Gameplay = 1,
+    Title = 0,
+    LevelSelect = 1,
+    Gameplay = 2,
 }
