@@ -1,7 +1,7 @@
 using UnityEngine;
 using TMPro;
 
-public class LevelSelectButton : MonoBehaviour
+public class LevelSelectButton : Button
 {
     [Header("UI Elements")]
     [SerializeField] private TextMeshProUGUI _levelNameText;

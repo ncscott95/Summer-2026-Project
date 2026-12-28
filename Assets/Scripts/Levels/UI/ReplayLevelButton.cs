@@ -1,6 +1,6 @@
 using UnityEngine;
 
-public class ReplayLevelButton : MonoBehaviour
+public class ReplayLevelButton : Button
 {
     public void OnButtonClick()
     {

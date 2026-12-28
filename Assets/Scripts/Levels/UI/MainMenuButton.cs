@@ -1,6 +1,6 @@
 using UnityEngine;
 
-public class MainMenuButton : MonoBehaviour
+public class MainMenuButton : Button
 {
     public void OnButtonClick()
     {
