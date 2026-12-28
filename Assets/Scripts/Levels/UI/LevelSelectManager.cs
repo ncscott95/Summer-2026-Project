@@ -11,7 +11,7 @@ public class LevelSelectManager : Singleton<LevelSelectManager>
 
     void Start()
     {
-        // TODO: eventually, Temp will be used as an empty state and does not show any levels
+        // TODO: eventually, Demo will be used as an empty state and does not show any levels
         _currentRegion = LevelRegion.Demo;
         UpdateLevelButtons();
     }

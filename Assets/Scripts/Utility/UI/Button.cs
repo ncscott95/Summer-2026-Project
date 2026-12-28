@@ -8,8 +8,9 @@ public class Button : MonoBehaviour, IPointerClickHandler, IPointerEnterHandler,
     public bool IsInteractable = true;
     public UnityEvent OnClickEvent;
     [SerializeField] private List<SwappableElement> _swappableElements;
-    protected bool IsActive;
-    protected bool IsHovering;
+
+    protected bool IsActive = false;
+    protected bool IsHovering = false;
 
     public virtual void Awake()
     {
@@ -52,7 +53,14 @@ public class Button : MonoBehaviour, IPointerClickHandler, IPointerEnterHandler,
         else SetElementStates(SwappableElement.State.Idle);
     }
 
-    protected void SetElementStates(SwappableElement.State state)
+    protected void SetActive(bool active)
+    {
+        IsActive = active;
+        if (active) SetElementStates(SwappableElement.State.Active);
+        else SetElementStates(SwappableElement.State.Idle);
+    }
+
+    private void SetElementStates(SwappableElement.State state)
     {
         foreach (SwappableElement element in _swappableElements)
         {

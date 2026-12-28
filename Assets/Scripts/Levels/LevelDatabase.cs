@@ -1,10 +1,9 @@
 using System.Collections.Generic;
 using UnityEngine;
-using System.Linq;
 
 public class LevelDatabase : Singleton<LevelDatabase>
 {
-    // 0 = temp, 1 = wood, 2 = fire, 3 = metal, 4 = water, 5 = earth
+    // 0 = demo, 1 = wood, 2 = fire, 3 = metal, 4 = water, 5 = earth
     private LevelList[] _levelLists = new LevelList[6];
     private List<string> _regionIds = new List<string>(){ "Demo", "Wood", "Fire", "Metal", "Water", "Earth" };
 

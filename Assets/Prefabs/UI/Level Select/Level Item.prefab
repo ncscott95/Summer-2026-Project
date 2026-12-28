@@ -297,7 +297,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 7801613350401297351, guid: b2b672cd92e25f34790658f2c0dd763f, type: 3}
       propertyPath: m_Name
-      value: Generic Button Variant
+      value: Level Item
       objectReference: {fileID: 0}
     m_RemovedComponents:
     - {fileID: 7289021310792696199, guid: b2b672cd92e25f34790658f2c0dd763f, type: 3}
@@ -346,6 +346,7 @@ MonoBehaviour:
         m_CallState: 2
   _swappableElements:
   - {fileID: 4869270222398617764}
+  - {fileID: 2941221482736658964}
   - {fileID: 1952277647233949449}
   - {fileID: 3516078883226872041}
   - {fileID: 2088129307949285904}
@@ -362,6 +363,17 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 3268ff2ca321416499490a1f557a4765, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::SwapEnabledElement
+--- !u!114 &2941221482736658964 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 5505382598353608519, guid: b2b672cd92e25f34790658f2c0dd763f, type: 3}
+  m_PrefabInstance: {fileID: 7257090203376940371}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ab5c5221709dbae43899500a965a098c, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::SwapImageColorElement
 --- !u!114 &3516078883226872041 stripped
 MonoBehaviour:
   m_CorrespondingSourceObject: {fileID: 6088235622160571834, guid: b2b672cd92e25f34790658f2c0dd763f, type: 3}
