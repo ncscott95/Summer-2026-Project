@@ -5,9 +5,9 @@ public class TimerTarget : LevelTarget
 {
     float _timerValue;
 
-    public override void Initialize(LevelTargetItem targetItem)
+    public override void Initialize(LevelManager manager, LevelTargetItem targetItem)
     {
-        base.Initialize(targetItem);
+        base.Initialize(manager, targetItem);
 
         StartCoroutine(TimerCoroutine());
     }

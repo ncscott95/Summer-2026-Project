@@ -4,9 +4,9 @@ public class ThresholdTarget : LevelTarget
 {
     private float _currentValue;
 
-    public override void Initialize(LevelTargetItem targetItem)
+    public override void Initialize(LevelManager manager, LevelTargetItem targetItem)
     {
-        base.Initialize(targetItem);
+        base.Initialize(manager, targetItem);
 
         _currentValue = _targetItem.ModValue;
     }

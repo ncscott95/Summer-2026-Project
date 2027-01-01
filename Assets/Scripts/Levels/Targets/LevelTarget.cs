@@ -7,11 +7,13 @@ public class LevelTarget : MonoBehaviour
     private const float SineFrequency = 1f;
 
     protected LevelTargetItem _targetItem;
+    protected LevelManager _levelManager;
 
     private float _initialY;
 
-    public virtual void Initialize(LevelTargetItem targetItem)
+    public virtual void Initialize(LevelManager manager, LevelTargetItem targetItem)
     {
+        _levelManager = manager;
         _targetItem = targetItem;
         _initialY = transform.position.y;
     }
@@ -26,19 +28,13 @@ public class LevelTarget : MonoBehaviour
 
     public virtual void OnTargetHit()
     {
-        // if (RopeDartManager.Instance.TryHitTarget())
-        // {
-        //     LevelManager.Instance.OnTargetHit(_targetItem);
-        //     Destroy(gameObject);
-        // }
-
-        LevelManager.Instance.OnTargetHit(_targetItem);
+        _levelManager.OnTargetHit(_targetItem);
         Destroy(gameObject);
     }
 
     public virtual void OnTargetExpire()
     {
-        LevelManager.Instance.OnTargetExpire(_targetItem);
+        _levelManager.OnTargetExpire(_targetItem);
         Destroy(gameObject);
     }
 

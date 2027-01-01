@@ -147,17 +147,19 @@ public enum ConnectionID
     Unstuck = 5,
     Wrap = 6,
 
-    // 10-19: Wrap actions
-    Dragon = 10,
-    Necklace = 11,
-    Scorpion = 12,
-    Belt = 13,
-    Manacle = 14,
-    Overlord = 15,
+    // 10-20: Advanced shot actions
+    ElbowShot = 10,
+    KneeShot = 11,
 
-    // 20-29: Special shot actions
-    ElbowShot = 20,
-    KneeShot = 21,
-    DragonShot = 22,
-    NeckShot = 23,
+    // 15-19: Wrap shot actions
+    DragonShot = 15,
+    NeckShot = 16,
+
+    // 20-29: Wrap actions
+    Dragon = 20,
+    Necklace = 21,
+    Scorpion = 22,
+    Belt = 23,
+    Manacle = 24,
+    Overlord = 25,
 }

@@ -6,9 +6,6 @@ using System.Linq;
 
 public class RopeDartStatusUI : MonoBehaviour
 {
-    private static RopeDartSystem _ropeDartSystem;
-    public void Initialize(RopeDartSystem system) => _ropeDartSystem = system;
-
     [SerializeField] private GameObject _barSegmentContainer;
     [SerializeField] private GameObject _glowContainer;
     [SerializeField] private RopeDartCapsuleData _capsuleData;
@@ -37,11 +34,11 @@ public class RopeDartStatusUI : MonoBehaviour
         // if (_unitCostText != null) _unitCostText.text = $"Unit Cost: {BindingStack.Instance.GetAllTotalUnitCost()}/{BindingStack.MaxAllBindUnits}";
     }
 
-    public void UpdateStatusUI()
+    public void UpdateStatusUI(List<BindingStackElement> bindingStack, (int start, int end) primedBindingRange)
     {
         int segmentIndex = 0;
 
-        foreach (BindingStackElement binding in _ropeDartSystem.CurrentState.BindingStack)
+        foreach (BindingStackElement binding in bindingStack)
         {
             for (int i = 0; i < binding.UnitCost; i++)
             {
@@ -58,8 +55,8 @@ public class RopeDartStatusUI : MonoBehaviour
         }
 
         // subtract 1 from binding stack indices because binding stack always starts with idle at index 0
-        int glowStartIndex = _ropeDartSystem.CurrentState.PrimedBindingRange.start - 1;
-        int glowEndIndex = _ropeDartSystem.CurrentState.PrimedBindingRange.end - 1;
+        int glowStartIndex = primedBindingRange.start - 1;
+        int glowEndIndex = primedBindingRange.end - 1;
 
         for (int i = 0; i < _glowImages.Count; i++)
         {

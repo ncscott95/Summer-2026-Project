@@ -9,6 +9,9 @@ public class RopeDartVisualManager : MonoBehaviour
 
     [SerializeField] private Animator _playerAnimator;
 
+    // allow transition to Dragon state from Spin at 0.75 normalized time
+    private const float SpinToDragonTransitionTime = 0.75f;
+
     public void SetIsAnimating(bool isAnimating)
     {
         _playerAnimator.speed = isAnimating ? 1f : 0f;
@@ -46,13 +49,12 @@ public class RopeDartVisualManager : MonoBehaviour
             yield return null;
         }
 
-        while (_playerAnimator.GetCurrentAnimatorStateInfo(0).normalizedTime < 0.75f)
+        while (_playerAnimator.GetCurrentAnimatorStateInfo(0).normalizedTime < SpinToDragonTransitionTime)
         {
             yield return null;
         }
 
-        // allow transition to Dragon state from Spin at 0.75 normalized time
-        if (_ropeDartSystem.CurrentState.CurrentAnimation == "Spin" && _ropeDartSystem.CurrentState.BufferedInput == InputType.TwineDown)
+        if (_ropeDartSystem.IsBufferedDragonFromSpin)
         {
             _ropeDartSystem.HandleDragonTwine();
             yield break;

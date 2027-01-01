@@ -1,45 +1,50 @@
-using TMPro;
 using UnityEngine;
 
 public class LevelManager : Singleton<LevelManager>
 {
     [SerializeField] private TargetSpawner _targetSpawner;
-    [SerializeField] private GameObject _levelCompleteScreen;
-    [SerializeField] private TextMeshProUGUI _levelCompleteScore;
+    [SerializeField] private LevelCompleteUI _levelCompleteUI;
+
+    private RopeDartSystem _ropeDartSystem;
+    private ScoringSystem _scoringSystem;
 
     public void LoadLevel(LevelData levelData)
     {
-        _levelCompleteScreen.SetActive(false);
-        _targetSpawner.Initialize(levelData);
-        RopeDartSystem.Instance.InitializeSystem();
+        _ropeDartSystem = RopeDartSystem.Instance;
+        _scoringSystem = ScoringSystem.Instance;
+
+        _levelCompleteUI.Hide();
+        _ropeDartSystem.InitializeSystem();
+        _targetSpawner.Initialize(this, levelData);
+
         StartLevel();
     }
 
     public void StartLevel()
     {
-        RopeDartSystem.Instance.StartSystem();
+        _ropeDartSystem.StartSystem();
         _targetSpawner.SpawnNextTarget();
     }
 
     public void OnTargetHit(LevelTargetItem targetItem)
     {
-        Debug.Log($"Target of type {targetItem.TargetType} hit at position {targetItem.SpawnPosition}");
-        ScoringSystem.Instance.ScoreHit(targetItem);
+        if (!_ropeDartSystem.CanHitTarget()) return;
+
+        _ropeDartSystem.OnTargetHit(targetItem);
+        _scoringSystem.ScoreHit(targetItem);
         _targetSpawner.OnTargetDestroy(targetItem);
     }
 
     public void OnTargetExpire(LevelTargetItem targetItem)
     {
-        Debug.Log($"Target of type {targetItem.TargetType} expired at position {targetItem.SpawnPosition}");
         _targetSpawner.OnTargetDestroy(targetItem);
     }
 
     public void CompleteLevel()
     {
-        int score = ScoringSystem.Instance.CurrentScore;
+        int score = _scoringSystem.CurrentScore;
         GameManager.Instance.SaveData.SaveCurrentHighscore(score);
-        _levelCompleteScore.text = score.ToString();
-        _levelCompleteScreen.SetActive(true);
-        RopeDartSystem.Instance.StopSystem();
+        _levelCompleteUI.Show(score);
+        _ropeDartSystem.StopSystem();
     }
 }

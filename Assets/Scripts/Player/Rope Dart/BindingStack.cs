@@ -2,6 +2,7 @@ using UnityEngine;
 using System.Collections.Generic;
 using System.Linq;
 
+// TODO: maybe rename to RopeDartGraphConnectionHandler
 public class BindingStack : MonoBehaviour
 {
     private static RopeDartSystem _ropeDartSystem;
@@ -35,34 +36,32 @@ public class BindingStack : MonoBehaviour
 
     public BindingGraphConnection GetValidConnection(InputType bindingInput)
     {
-        if (_ropeDartSystem.CurrentState.BindingStack.Count > 0)
+        if (_ropeDartSystem.CurrentState.BindingStack.Count == 0)
         {
-            BindingID lastBindingId = _ropeDartSystem.CurrentState.BindingStack[_ropeDartSystem.CurrentState.BindingStack.Count - 1].ID;
-            BindingGraphNode lastBindingNode = BindingGraph.Nodes.Find(n => n.ID == lastBindingId);
-
-            List<BindingGraphConnection> possibleConnections = lastBindingNode.Connections.FindAll(c => c.Input == bindingInput);
-            if (possibleConnections.Count == 0)
-            {
-                Debug.LogWarning($"No connections found for input {bindingInput} from binding {lastBindingId}.");
-                return null;
-            }
-
-            foreach (BindingGraphConnection connection in possibleConnections)
-            {
-                if (CanUseConnection(connection))
-                {
-                    return connection;
-                }
-            }
-
-            Debug.LogWarning($"No valid connections could be used for input {bindingInput} from binding {lastBindingId}.");
+            Debug.LogWarning($"Binding stack is empty. Cannot execute input {bindingInput}.");
             return null;
         }
-        else
+
+        BindingID lastBindingId = _ropeDartSystem.CurrentState.BindingStack[_ropeDartSystem.CurrentState.BindingStack.Count - 1].ID;
+        BindingGraphNode lastBindingNode = BindingGraph.Nodes.Find(n => n.ID == lastBindingId);
+
+        List<BindingGraphConnection> possibleConnections = lastBindingNode.Connections.FindAll(c => c.Input == bindingInput);
+        if (possibleConnections.Count == 0)
         {
-            _ropeDartSystem.CurrentState.BindingStack.Add(new BindingStackElement(BindingID.Idle, 0));
+            Debug.LogWarning($"No connections found for input {bindingInput} from binding {lastBindingId}.");
             return null;
         }
+
+        foreach (BindingGraphConnection connection in possibleConnections)
+        {
+            if (CanUseConnection(connection))
+            {
+                return connection;
+            }
+        }
+
+        Debug.LogWarning($"No valid connections could be used for input {bindingInput} from binding {lastBindingId}.");
+        return null;
     }
 
     private bool CanUseConnection(BindingGraphConnection connection)
@@ -76,70 +75,57 @@ public class BindingStack : MonoBehaviour
         return true;
     }
 
-    public void HandleConnection(BindingGraphConnection connection)
+    public void ResolveStack(BindingGraphConnection connection)
     {
-        if (connection.FlipsLeadAnchor) _ropeDartSystem.FlipLeadAnchorSide();
-
         if (connection.Input == InputType.Cast)
         {
             RemoveLastBindingWithId(BindingID.Spin);
             RemoveLastBindingWithId(BindingID.Retrieve);
             HandleCastUnwind();
-            ScoringSystem.Instance.AddEntry(connection.Nickname, connection.BasePoints);
         }
         else if ((int)connection.Input >= 10) // if input is any type of Twine
         {
             RemoveLastBindingWithId(BindingID.Spin);
             RemoveLastBindingWithId(BindingID.Retrieve);
 
-            if (connection.ID == ConnectionID.ElbowShot)
+            if ((int)connection.ID >= 10 && (int)connection.ID < 20) // if connection is any type of advanced shot
             {
                 HandleCastUnwind();
-                ScoringSystem.Instance.AddEntry(connection.Nickname, connection.BasePoints);
             }
-            else if ((int)connection.ID >= 10 && (int)connection.ID < 20) // if connection is any type of wrap
+            if ((int)connection.ID >= 15 && (int)connection.ID < 30) // if connection is any type of wrapping action
             {
-                // figure out if the newest binding should be set dark or light based on the previous binding
-                // if there is no previous wrap binding, use the default version based on whether the player is lead or anchor side
-                bool shouldBeDark;
-                int darkCheck = IsDarkFromPreviousWrapBinding(connection);
-                if (darkCheck != 0) shouldBeDark = darkCheck == -1;
-                else shouldBeDark = IsDarkFromLeadAnchorSide(connection);
-
-                if (shouldBeDark) _ropeDartSystem.SetAnimatorDarkTrigger();
-                string newBindingNickname = shouldBeDark ? "Dark " + connection.Nickname : connection.Nickname;
-                SetBindingDarkAtIndex(_ropeDartSystem.CurrentState.BindingStack.Count - 1, shouldBeDark);
-                _ropeDartSystem.SetPrimedBindingRange(DetectPrimedBindings());
-                ScoringSystem.Instance.AddEntry(newBindingNickname, connection.BasePoints);
+                SetBindingDarkAtIndex(_ropeDartSystem.CurrentState.BindingStack.Count - 1, ShouldBeDark(connection));
             }
         }
         else if (connection.Input == InputType.Nothing)
         {
-            if (connection.Nickname == "Spin")
+            if (connection.ID == ConnectionID.Spin)
             {
                 BindingID previousBindingId = _ropeDartSystem.CurrentState.BindingStack[_ropeDartSystem.CurrentState.BindingStack.Count - 2].ID;
-                if (previousBindingId == BindingID.Retrieve)
-                {
-                    RemoveLastBindingWithId(BindingID.Retrieve);
-                    // do not decay multiplier on first spin after retrieve
-                    // ScoringSystem.Instance.DoMultiplierDecay();
-                }
-                else if (previousBindingId == BindingID.Spin)
-                {
-                    RemoveLastBindingWithId(BindingID.Spin);
-                    ScoringSystem.Instance.DoMultiplierDecay();
-                }
+                if (previousBindingId == BindingID.Retrieve) RemoveLastBindingWithId(BindingID.Retrieve);
+                else if (previousBindingId == BindingID.Spin) RemoveLastBindingWithId(BindingID.Spin);
             }
-            else if (connection.Nickname == "Retrieve")
+            else if (connection.ID == ConnectionID.Retrieve)
             {
                 RemoveLastBindingWithId(BindingID.Cast);
-                ScoringSystem.Instance.ClearQueue();
             }
         }
         else
         {
             Debug.LogWarning($"Unhandled input {connection.Input} for binding {connection.Nickname}");
         }
+    }
+
+    // figure out if the newest binding should be set dark or light based on the previous binding
+    // if there is no previous wrap binding, use the default version based on whether the player is lead or anchor side
+    public bool ShouldBeDark(BindingGraphConnection connection)
+    {
+        bool shouldBeDark;
+        int darkCheck = IsDarkFromPreviousWrapBinding(connection);
+        if (darkCheck != 0) shouldBeDark = darkCheck == -1;
+        else shouldBeDark = IsDarkFromLeadAnchorSide(connection);
+
+        return shouldBeDark;
     }
 
     // -1 = dark, 0 = cannot determine, 1 = light
@@ -177,7 +163,7 @@ public class BindingStack : MonoBehaviour
     // once an invalid priming binding is found, stop checking and set the primed binding range to the last valid priming binding found
     // if the first pair of bindings checked is invalid, start over at the next binding down
     // if no valid priming bindings are found, set the primed binding range to (-1, -1)
-    private (int start, int end) DetectPrimedBindings()
+    public (int start, int end) DetectPrimedBindings()
     {
         int topValidPrimingIndex = -1;
         int lastValidPrimingIndex = -1;

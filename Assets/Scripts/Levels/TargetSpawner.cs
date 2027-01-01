@@ -4,13 +4,15 @@ using UnityEngine;
 
 public class TargetSpawner : MonoBehaviour
 {
+    private LevelManager _levelManager;
+
     // spawn delay to prevent targets from immediately spawning after previous target is hit
     private const float SpawnDelay = 0.5f;
 
-    // 0 = Generic, 1 = Timer, 2 = Turn, 3 = Threshold
+    [Tooltip("0 = Generic, 1 = Timer, 2 = Turn, 3 = Threshold")]
     [SerializeField] private List<GameObject> _targetPrefabs;
 
-    // 0 = left, 1 = center, 2 = right
+    [Tooltip("0 = left, 1 = center, 2 = right")]
     [SerializeField] private List<Transform> _spawnPoints;
 
     private LevelData _currentLevelData;
@@ -19,8 +21,9 @@ public class TargetSpawner : MonoBehaviour
     // 0 = left, 1 = center, 2 = right
     private LevelTargetItem[] _activeTargets = new LevelTargetItem[3];
 
-    public void Initialize(LevelData levelData)
+    public void Initialize(LevelManager manager, LevelData levelData)
     {
+        _levelManager = manager;
         _currentLevelData = levelData;
         _currentTargetIndex = 0;
     }
@@ -119,6 +122,6 @@ public class TargetSpawner : MonoBehaviour
         // scale the target based on its spawn position (-1 = west, 0 = center, 1 = east)
         // effectively means targets cannot spawn in center, as scale would be 0
         instance.transform.localScale = new Vector3(targetItem.SpawnPosition, 1f, 1f);
-        instance.GetComponent<LevelTarget>().Initialize(targetItem);
+        instance.GetComponent<LevelTarget>().Initialize(_levelManager, targetItem);
     }
 }
