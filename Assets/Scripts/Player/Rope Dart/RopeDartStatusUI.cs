@@ -4,8 +4,11 @@ using UnityEngine.UI;
 using TMPro;
 using System.Linq;
 
-public class RopeDartStatusUI : Singleton<RopeDartStatusUI>
+public class RopeDartStatusUI : MonoBehaviour
 {
+    private static RopeDartSystem _ropeDartSystem;
+    public void Initialize(RopeDartSystem system) => _ropeDartSystem = system;
+
     [SerializeField] private GameObject _barSegmentContainer;
     [SerializeField] private GameObject _glowContainer;
     [SerializeField] private RopeDartCapsuleData _capsuleData;
@@ -18,10 +21,8 @@ public class RopeDartStatusUI : Singleton<RopeDartStatusUI>
     [SerializeField] private TextMeshProUGUI _stateText;
     [SerializeField] private TextMeshProUGUI _unitCostText;
 
-    public override void Awake()
+    void Awake()
     {
-        base.Awake();
-
         _bindingImages = new List<Image>(_barSegmentContainer.GetComponentsInChildren<Image>()
                                          .Where(img => img.gameObject != _barSegmentContainer).ToArray());
         _glowImages = new List<Image>(_glowContainer.GetComponentsInChildren<Image>()
@@ -40,7 +41,7 @@ public class RopeDartStatusUI : Singleton<RopeDartStatusUI>
     {
         int segmentIndex = 0;
 
-        foreach (BindingStackElement binding in BindingStack.Instance.AllCurrentBindings)
+        foreach (BindingStackElement binding in _ropeDartSystem.CurrentState.BindingStack)
         {
             for (int i = 0; i < binding.UnitCost; i++)
             {
@@ -57,8 +58,8 @@ public class RopeDartStatusUI : Singleton<RopeDartStatusUI>
         }
 
         // subtract 1 from binding stack indices because binding stack always starts with idle at index 0
-        int glowStartIndex = BindingStack.Instance.PrimedBindingRange.start - 1;
-        int glowEndIndex = BindingStack.Instance.PrimedBindingRange.end - 1;
+        int glowStartIndex = _ropeDartSystem.CurrentState.PrimedBindingRange.start - 1;
+        int glowEndIndex = _ropeDartSystem.CurrentState.PrimedBindingRange.end - 1;
 
         for (int i = 0; i < _glowImages.Count; i++)
         {

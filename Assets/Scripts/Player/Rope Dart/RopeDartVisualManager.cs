@@ -1,12 +1,13 @@
 using System.Collections;
 using UnityEngine;
 
-public class RopeDartVisualManager : Singleton<RopeDartVisualManager>
+// TODO: probably rename to RopeDartAnimationHandler
+public class RopeDartVisualManager : MonoBehaviour
 {
-    [SerializeField] private Animator _playerAnimator;
+    private static RopeDartSystem _ropeDartSystem;
+    public void Initialize(RopeDartSystem system) => _ropeDartSystem = system;
 
-    private InputType _bufferedBinding = InputType.Nothing;
-    private string _currentAnimation = "";
+    [SerializeField] private Animator _playerAnimator;
 
     public void SetIsAnimating(bool isAnimating)
     {
@@ -18,51 +19,12 @@ public class RopeDartVisualManager : Singleton<RopeDartVisualManager>
         _playerAnimator.SetTrigger("IsDark");
     }
 
-    public void SetBufferedBinding(InputType binding)
-    {
-        Debug.Log($"Setting buffered binding to {binding}, current animation: {_currentAnimation}.");
-        _bufferedBinding = binding;
-    }
-
     public void StartAnimation(string animation)
     {
         AnimatorStateInfo previousState = _playerAnimator.GetCurrentAnimatorStateInfo(0);
         _playerAnimator.SetTrigger(animation);
-        _currentAnimation = animation;
-        _bufferedBinding = InputType.Nothing;
+        _ropeDartSystem.SetCurrentAnimation(animation);
         StartCoroutine(AwaitAnimationEndCoroutine(previousState));
-    }
-
-    private void PushBufferedBinding()
-    {
-        AnimatorStateInfo previousState = _playerAnimator.GetCurrentAnimatorStateInfo(0);
-        BindingGraphConnection connection;
-
-        // trying to bind to Dragon from Spin triggers at 0.75 normalized time
-        // if input happened between 0.75 and 1.0, continue spinning but keep the buffered binding
-        if (_currentAnimation == "Spin" && _bufferedBinding == InputType.TwineDown)
-        {
-            connection = BindingStack.Instance.TryPushBinding(InputType.Nothing);
-
-            _playerAnimator.SetTrigger(connection.Animation);
-
-            _currentAnimation = connection.Animation;
-            _bufferedBinding = InputType.TwineDown;
-
-            StartCoroutine(AwaitAnimationEndCoroutine(previousState));
-        }
-        else
-        {
-            connection = BindingStack.Instance.TryPushBinding(_bufferedBinding);
-            if (connection == null) connection = BindingStack.Instance.TryPushBinding(InputType.Nothing);
-
-            _playerAnimator.SetTrigger(connection.Animation);
-
-            _currentAnimation = connection.Animation;
-            _bufferedBinding = InputType.Nothing;
-
-            StartCoroutine(AwaitAnimationEndCoroutine(previousState));
-        }
     }
 
     private IEnumerator AwaitAnimationEndCoroutine(AnimatorStateInfo previousState)
@@ -90,9 +52,9 @@ public class RopeDartVisualManager : Singleton<RopeDartVisualManager>
         }
 
         // allow transition to Dragon state from Spin at 0.75 normalized time
-        if (_currentAnimation == "Spin" && _bufferedBinding == InputType.TwineDown)
+        if (_ropeDartSystem.CurrentState.CurrentAnimation == "Spin" && _ropeDartSystem.CurrentState.BufferedInput == InputType.TwineDown)
         {
-            HandleDragonTwine();
+            _ropeDartSystem.HandleDragonTwine();
             yield break;
         }
 
@@ -101,29 +63,14 @@ public class RopeDartVisualManager : Singleton<RopeDartVisualManager>
             yield return null;
         }
 
-        OnAnimationEnd();
+        _ropeDartSystem.OnAnimationEnd();
     }
 
-    private void OnAnimationEnd()
-    {
-        PushBufferedBinding();
-    }
-
-    private void HandleDragonTwine()
+    public void NextAnimation(BindingGraphConnection connection)
     {
         AnimatorStateInfo previousState = _playerAnimator.GetCurrentAnimatorStateInfo(0);
-
-        BindingGraphConnection connection = BindingStack.Instance.TryPushBinding(_bufferedBinding);
-        if (connection == null)
-        {
-            _bufferedBinding = InputType.Nothing;
-            return;
-        }
-
         _playerAnimator.SetTrigger(connection.Animation);
-
-        _currentAnimation = connection.Animation;
-        _bufferedBinding = InputType.Nothing;
+        _ropeDartSystem.SetCurrentAnimation(connection.Animation);
         StartCoroutine(AwaitAnimationEndCoroutine(previousState));
     }
 }

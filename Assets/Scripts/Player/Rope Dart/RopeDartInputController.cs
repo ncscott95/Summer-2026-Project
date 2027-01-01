@@ -1,7 +1,10 @@
 using UnityEngine;
 
-public class RopeDartInputController : Singleton<RopeDartInputController>
+public class RopeDartInputController : MonoBehaviour
 {
+    private static RopeDartSystem _ropeDartSystem;
+    public void Initialize(RopeDartSystem system) => _ropeDartSystem = system;
+
     private const float DartDirectionBufferDuration = 0.1f;
     private const float TwineBufferDuration = 0.1f;
     private const float DirectionDeadzone = 0.5f;
@@ -18,7 +21,7 @@ public class RopeDartInputController : Singleton<RopeDartInputController>
 
     public void HandleCastInput()
     {
-        RopeDartVisualManager.Instance.SetBufferedBinding(InputType.Cast);
+        _ropeDartSystem.SetBufferedInput(InputType.Cast);
     }
 
     public void HandleTwineInput()
@@ -35,7 +38,7 @@ public class RopeDartInputController : Singleton<RopeDartInputController>
 
     private static void TryTwineSimple()
     {
-        RopeDartVisualManager.Instance.SetBufferedBinding(InputType.TwineBack);
+        _ropeDartSystem.SetBufferedInput(InputType.TwineBack);
     }
 
     public void HandleDartDirectionInput(Vector2 input)
@@ -63,12 +66,12 @@ public class RopeDartInputController : Singleton<RopeDartInputController>
         if (angle < 0) angle += 360f;
 
         // perfect 45 degree bindings default to east and west
-        if (angle <= 45f || angle >= 315f) bindingInput = RopeDartManager.Instance.IsLeadSide ? InputType.TwineFront : InputType.TwineBack;
+        if (angle <= 45f || angle >= 315f) bindingInput = _ropeDartSystem.CurrentState.IsLeadSide ? InputType.TwineFront : InputType.TwineBack;
         else if (angle > 45f && angle < 135f) bindingInput = InputType.TwineUp;
-        else if (angle >= 135f && angle <= 225f) bindingInput = RopeDartManager.Instance.IsLeadSide ? InputType.TwineBack : InputType.TwineFront;
+        else if (angle >= 135f && angle <= 225f) bindingInput = _ropeDartSystem.CurrentState.IsLeadSide ? InputType.TwineBack : InputType.TwineFront;
         else if (angle > 225f && angle < 315f) bindingInput = InputType.TwineDown;
 
-        RopeDartVisualManager.Instance.SetBufferedBinding(bindingInput);
+        _ropeDartSystem.SetBufferedInput(bindingInput);
     }
 }
 

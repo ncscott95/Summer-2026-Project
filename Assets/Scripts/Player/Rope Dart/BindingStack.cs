@@ -2,10 +2,10 @@ using UnityEngine;
 using System.Collections.Generic;
 using System.Linq;
 
-public class BindingStack : Singleton<BindingStack>
+public class BindingStack : MonoBehaviour
 {
-    public List<BindingStackElement> AllCurrentBindings { get; private set; } = new List<BindingStackElement>();
-    public (int start, int end) PrimedBindingRange { get; private set; } = (-1, -1);
+    private static RopeDartSystem _ropeDartSystem;
+    public void Initialize(RopeDartSystem system) => _ropeDartSystem = system;
 
     // Units are used only for calculating behind-the-scenes "costs" of wrapping and binding.
     // These are not the same as physical length, but will be directly proportional to it.
@@ -28,18 +28,16 @@ public class BindingStack : Singleton<BindingStack>
         // new KeyValuePair<BindingID, List<BindingID>>(BindingID.Overlord, new List<BindingID> { BindingID.Overlord }),
     };
 
-    public override void Awake()
+    void Awake()
     {
-        base.Awake();
-
         BindingGraph = JsonUtility.FromJson<BindingGraphData>(Resources.Load<TextAsset>("BindingGraph").text);
     }
 
-    public BindingGraphConnection TryPushBinding(InputType bindingInput)
+    public BindingGraphConnection GetValidConnection(InputType bindingInput)
     {
-        if (AllCurrentBindings.Count > 0)
+        if (_ropeDartSystem.CurrentState.BindingStack.Count > 0)
         {
-            BindingID lastBindingId = AllCurrentBindings[AllCurrentBindings.Count - 1].ID;
+            BindingID lastBindingId = _ropeDartSystem.CurrentState.BindingStack[_ropeDartSystem.CurrentState.BindingStack.Count - 1].ID;
             BindingGraphNode lastBindingNode = BindingGraph.Nodes.Find(n => n.ID == lastBindingId);
 
             List<BindingGraphConnection> possibleConnections = lastBindingNode.Connections.FindAll(c => c.Input == bindingInput);
@@ -53,8 +51,6 @@ public class BindingStack : Singleton<BindingStack>
             {
                 if (CanUseConnection(connection))
                 {
-                    OnSuccessfulGraphConnection(connection);
-                    RopeDartStatusUI.Instance.UpdateStatusUI();
                     return connection;
                 }
             }
@@ -64,8 +60,7 @@ public class BindingStack : Singleton<BindingStack>
         }
         else
         {
-            AllCurrentBindings.Add(new BindingStackElement(BindingID.Idle, 0));
-            RopeDartStatusUI.Instance.UpdateStatusUI();
+            _ropeDartSystem.CurrentState.BindingStack.Add(new BindingStackElement(BindingID.Idle, 0));
             return null;
         }
     }
@@ -81,25 +76,16 @@ public class BindingStack : Singleton<BindingStack>
         return true;
     }
 
-    private void OnSuccessfulGraphConnection(BindingGraphConnection connection)
+    public void HandleConnection(BindingGraphConnection connection)
     {
-        BindingStackElement newElement = new BindingStackElement(connection.ToNodeID, connection.UnitCost);
-        AllCurrentBindings.Add(newElement);
+        if (connection.FlipsLeadAnchor) _ropeDartSystem.FlipLeadAnchorSide();
 
-        if (connection.FlipsLeadAnchor) RopeDartManager.Instance.FlipLeadAnchor();
-
-        if (connection.Input == InputType.Start)
-        {
-            // required to start first animation after starting the level
-            RopeDartVisualManager.Instance.StartAnimation(connection.Animation);
-        }
-        else if (connection.Input == InputType.Cast)
+        if (connection.Input == InputType.Cast)
         {
             RemoveLastBindingWithId(BindingID.Spin);
             RemoveLastBindingWithId(BindingID.Retrieve);
             HandleCastUnwind();
             ScoringSystem.Instance.AddEntry(connection.Nickname, connection.BasePoints);
-            RopeDartManager.Instance.ResetHitCount();
         }
         else if ((int)connection.Input >= 10) // if input is any type of Twine
         {
@@ -110,49 +96,20 @@ public class BindingStack : Singleton<BindingStack>
             {
                 HandleCastUnwind();
                 ScoringSystem.Instance.AddEntry(connection.Nickname, connection.BasePoints);
-                RopeDartManager.Instance.ResetHitCount();
             }
-            else if (connection.ID == ConnectionID.Dragon || connection.ID == ConnectionID.Necklace || connection.ID == ConnectionID.Scorpion || connection.ID == ConnectionID.Belt)
+            else if ((int)connection.ID >= 10 && (int)connection.ID < 20) // if connection is any type of wrap
             {
-                // TODO: figure out if the newest binding should be set dark or light based on the previous binding and the current lead/anchor side
-                bool shouldBeDark = false;
-                BindingStackElement previousElement = AllCurrentBindings[AllCurrentBindings.Count - 2];
-                BindingID lightBindingID = connection.ToNodeID;
-                BindingID darkBindingID = (BindingID)((int)connection.ToNodeID + 10);
+                // figure out if the newest binding should be set dark or light based on the previous binding
+                // if there is no previous wrap binding, use the default version based on whether the player is lead or anchor side
+                bool shouldBeDark;
+                int darkCheck = IsDarkFromPreviousWrapBinding(connection);
+                if (darkCheck != 0) shouldBeDark = darkCheck == -1;
+                else shouldBeDark = IsDarkFromLeadAnchorSide(connection);
 
-                KeyValuePair<BindingID, List<BindingID>> lightPrimingBindings = _primingBindings.Find(p => p.Key == lightBindingID);
-                KeyValuePair<BindingID, List<BindingID>> darkPrimingBindings = _primingBindings.Find(p => p.Key == darkBindingID);
-
-                if (lightPrimingBindings.Value != null && lightPrimingBindings.Value.Contains(previousElement.ID))
-                {
-                    shouldBeDark = false;
-                }
-                else if (darkPrimingBindings.Value != null && darkPrimingBindings.Value.Contains(previousElement.ID))
-                {
-                    RopeDartVisualManager.Instance.SetDarkTrigger();
-                    shouldBeDark = true;
-                }
-                else
-                {
-                    // if there is no previous wrap binding, use the default version based on whether the player is lead or anchor side
-                    // lead:   dragon = dark,  necklace = light, scorpion = dark,  belt = dark
-                    // anchor: dragon = light, necklace = dark,  scorpion = light, belt = light
-
-                    if (connection.ID == ConnectionID.Dragon || connection.ID == ConnectionID.Scorpion || connection.ID == ConnectionID.Belt)
-                    {
-                        if (RopeDartManager.Instance.IsLeadSide) RopeDartVisualManager.Instance.SetDarkTrigger();
-                        shouldBeDark = RopeDartManager.Instance.IsLeadSide;
-                    }
-                    else if (connection.ID == ConnectionID.Necklace)
-                    {
-                        if (!RopeDartManager.Instance.IsLeadSide) RopeDartVisualManager.Instance.SetDarkTrigger();
-                        shouldBeDark = !RopeDartManager.Instance.IsLeadSide;
-                    }
-                }
-
+                if (shouldBeDark) _ropeDartSystem.SetAnimatorDarkTrigger();
                 string newBindingNickname = shouldBeDark ? "Dark " + connection.Nickname : connection.Nickname;
-                SetBindingDarkAtIndex(AllCurrentBindings.Count - 1, shouldBeDark);
-                DetectPrimedBindings();
+                SetBindingDarkAtIndex(_ropeDartSystem.CurrentState.BindingStack.Count - 1, shouldBeDark);
+                _ropeDartSystem.SetPrimedBindingRange(DetectPrimedBindings());
                 ScoringSystem.Instance.AddEntry(newBindingNickname, connection.BasePoints);
             }
         }
@@ -160,7 +117,7 @@ public class BindingStack : Singleton<BindingStack>
         {
             if (connection.Nickname == "Spin")
             {
-                BindingID previousBindingId = AllCurrentBindings[AllCurrentBindings.Count - 2].ID;
+                BindingID previousBindingId = _ropeDartSystem.CurrentState.BindingStack[_ropeDartSystem.CurrentState.BindingStack.Count - 2].ID;
                 if (previousBindingId == BindingID.Retrieve)
                 {
                     RemoveLastBindingWithId(BindingID.Retrieve);
@@ -185,19 +142,50 @@ public class BindingStack : Singleton<BindingStack>
         }
     }
 
+    // -1 = dark, 0 = cannot determine, 1 = light
+    private int IsDarkFromPreviousWrapBinding(BindingGraphConnection connection)
+    {
+        int shouldBeDark = 0;
+        BindingStackElement previousElement = _ropeDartSystem.CurrentState.BindingStack[_ropeDartSystem.CurrentState.BindingStack.Count - 2];
+        BindingID lightBindingID = connection.ToNodeID;
+        BindingID darkBindingID = (BindingID)((int)connection.ToNodeID + 10);
+
+        KeyValuePair<BindingID, List<BindingID>> lightPrimingBindings = _primingBindings.Find(p => p.Key == lightBindingID);
+        KeyValuePair<BindingID, List<BindingID>> darkPrimingBindings = _primingBindings.Find(p => p.Key == darkBindingID);
+
+        if (lightPrimingBindings.Value != null && lightPrimingBindings.Value.Contains(previousElement.ID))
+        {
+            shouldBeDark = 1;
+        }
+        else if (darkPrimingBindings.Value != null && darkPrimingBindings.Value.Contains(previousElement.ID))
+        {
+            shouldBeDark = -1;
+        }
+
+        return shouldBeDark;
+    }
+
+    // lead:   dragon = dark,  necklace = light, scorpion = dark,  belt = dark
+    // anchor: dragon = light, necklace = dark,  scorpion = light, belt = light
+    private bool IsDarkFromLeadAnchorSide(BindingGraphConnection connection)
+    {
+        if (connection.DefaultsToDark) return _ropeDartSystem.CurrentState.IsLeadSide;
+        else return !_ropeDartSystem.CurrentState.IsLeadSide;
+    }
+
     // working backwards from the top binding, check if the binding below it is a valid priming binding
     // once an invalid priming binding is found, stop checking and set the primed binding range to the last valid priming binding found
     // if the first pair of bindings checked is invalid, start over at the next binding down
     // if no valid priming bindings are found, set the primed binding range to (-1, -1)
-    public void DetectPrimedBindings()
+    private (int start, int end) DetectPrimedBindings()
     {
         int topValidPrimingIndex = -1;
         int lastValidPrimingIndex = -1;
 
-        for (int i = AllCurrentBindings.Count - 1; i > 0; --i)
+        for (int i = _ropeDartSystem.CurrentState.BindingStack.Count - 1; i > 0; --i)
         {
-            BindingStackElement currentBinding = AllCurrentBindings[i];
-            BindingStackElement previousBinding = AllCurrentBindings[i - 1];
+            BindingStackElement currentBinding = _ropeDartSystem.CurrentState.BindingStack[i];
+            BindingStackElement previousBinding = _ropeDartSystem.CurrentState.BindingStack[i - 1];
             KeyValuePair<BindingID, List<BindingID>> primingBinding = _primingBindings.Find(p => p.Key == currentBinding.ID);
 
             if (primingBinding.Value.Contains(previousBinding.ID))
@@ -206,92 +194,75 @@ public class BindingStack : Singleton<BindingStack>
                 lastValidPrimingIndex = i - 1;
 
                 // TODO: this hard codes primings to only ever be two bindings long
-                PrimedBindingRange = (lastValidPrimingIndex, topValidPrimingIndex);
-                break;
+                return (lastValidPrimingIndex, topValidPrimingIndex);
             }
             else if (lastValidPrimingIndex != -1)
             {
-                PrimedBindingRange = (lastValidPrimingIndex, topValidPrimingIndex);
-                break;
+                return (lastValidPrimingIndex, topValidPrimingIndex);
             }
         }
 
-        if (lastValidPrimingIndex == -1)
-        {
-            PrimedBindingRange = (-1, -1);
-        }
-
-        string primedBindingsString = PrimedBindingRange.start != -1 && PrimedBindingRange.end != -1
-            ? string.Join(", ", AllCurrentBindings.GetRange(PrimedBindingRange.start, PrimedBindingRange.end - PrimedBindingRange.start + 1).Select(b => b.ID.ToString()))
-            : "None";
-        Debug.Log($"Primed bindings: {primedBindingsString}");
+        return (-1, -1);
     }
 
-    public void HandleCastUnwind()
+    private void HandleCastUnwind()
     {
-        int topNonCastIndex = AllCurrentBindings.FindLastIndex(b => b.ID != BindingID.Cast);
-        int primedBindingCount = PrimedBindingRange.end - PrimedBindingRange.start + 1;
-        if (topNonCastIndex == PrimedBindingRange.end && primedBindingCount > 1)
+        int topNonCastIndex = _ropeDartSystem.CurrentState.BindingStack.FindLastIndex(b => b.ID != BindingID.Cast);
+        int primedBindingCount = _ropeDartSystem.CurrentState.PrimedBindingRange.end - _ropeDartSystem.CurrentState.PrimedBindingRange.start + 1;
+        if (topNonCastIndex == _ropeDartSystem.CurrentState.PrimedBindingRange.end && primedBindingCount > 1)
         {
             for (int i = 0; i < primedBindingCount; i++)
             {
-                RemoveBindingAtIndex(PrimedBindingRange.start);
+                RemoveBindingAtIndex(_ropeDartSystem.CurrentState.PrimedBindingRange.start);
             }
-            PrimedBindingRange = (-1, -1);
+            _ropeDartSystem.SetPrimedBindingRange((-1, -1));
         }
-        RopeDartStatusUI.Instance.UpdateStatusUI();
     }
 
-    public void SetBindingDarkAtIndex(int index, bool setIsDark)
+    private void SetBindingDarkAtIndex(int index, bool setIsDark)
     {
-        if (index >= 0 && index < AllCurrentBindings.Count)
+        if (index >= 0 && index < _ropeDartSystem.CurrentState.BindingStack.Count)
         {
-            BindingStackElement binding = AllCurrentBindings[index];
+            BindingStackElement binding = _ropeDartSystem.CurrentState.BindingStack[index];
             int bindingIdInt = (int)binding.ID;
             if (!binding.IsDark && setIsDark)
             {
                 BindingID lightBindingId = (BindingID)(bindingIdInt + 10);
                 binding.ID = lightBindingId;
-                AllCurrentBindings[index] = binding;
+                _ropeDartSystem.CurrentState.BindingStack[index] = binding;
             }
             else if (binding.IsDark && !setIsDark)
             {
                 BindingID darkBindingId = (BindingID)(bindingIdInt - 10);
                 binding.ID = darkBindingId;
-                AllCurrentBindings[index] = binding;
+                _ropeDartSystem.CurrentState.BindingStack[index] = binding;
             }
         }
     }
 
-    public void RemoveBindingAtIndex(int index)
+    private void RemoveBindingAtIndex(int index)
     {
-        if (index >= 0 && index < AllCurrentBindings.Count)
+        if (index >= 0 && index < _ropeDartSystem.CurrentState.BindingStack.Count)
         {
-            AllCurrentBindings.RemoveAt(index);
+            _ropeDartSystem.CurrentState.BindingStack.RemoveAt(index);
         }
     }
 
-    public bool RemoveLastBindingWithId(BindingID nodeId)
+    private bool RemoveLastBindingWithId(BindingID nodeId)
     {
-        int lastIndex = AllCurrentBindings.FindLastIndex(b => b.ID == nodeId);
+        int lastIndex = _ropeDartSystem.CurrentState.BindingStack.FindLastIndex(b => b.ID == nodeId);
         if (lastIndex != -1)
         {
-            AllCurrentBindings.RemoveAt(lastIndex);
+            _ropeDartSystem.CurrentState.BindingStack.RemoveAt(lastIndex);
             return true;
         }
         return false;
     }
 
-    public void ClearBindings()
-    {
-        AllCurrentBindings.Clear();
-        RopeDartStatusUI.Instance.UpdateStatusUI();
-    }
-
-    public int GetAllTotalUnitCost()
+    private int GetAllTotalUnitCost()
     {
         int totalCost = 0;
-        foreach (var point in AllCurrentBindings)
+        foreach (var point in _ropeDartSystem.CurrentState.BindingStack)
         {
             totalCost += point.UnitCost;
         }
@@ -300,7 +271,7 @@ public class BindingStack : Singleton<BindingStack>
 
     public string CurrentBindingsToString()
     {
-        return string.Join(", ", AllCurrentBindings.Select(b => $"{b.ID} ({b.UnitCost})"));
+        return string.Join(", ", _ropeDartSystem.CurrentState.BindingStack.Select(b => $"{b.ID} ({b.UnitCost})"));
     }
 }
 

@@ -9,14 +9,15 @@ public class LevelManager : Singleton<LevelManager>
 
     public void LoadLevel(LevelData levelData)
     {
+        _levelCompleteScreen.SetActive(false);
         _targetSpawner.Initialize(levelData);
+        RopeDartSystem.Instance.InitializeSystem();
         StartLevel();
     }
 
     public void StartLevel()
     {
-        RopeDartVisualManager.Instance.SetIsAnimating(true);
-        _levelCompleteScreen.SetActive(false);
+        RopeDartSystem.Instance.StartSystem();
         _targetSpawner.SpawnNextTarget();
     }
 
@@ -39,6 +40,6 @@ public class LevelManager : Singleton<LevelManager>
         GameManager.Instance.SaveData.SaveCurrentHighscore(score);
         _levelCompleteScore.text = score.ToString();
         _levelCompleteScreen.SetActive(true);
-        RopeDartVisualManager.Instance.SetIsAnimating(false);
+        RopeDartSystem.Instance.StopSystem();
     }
 }

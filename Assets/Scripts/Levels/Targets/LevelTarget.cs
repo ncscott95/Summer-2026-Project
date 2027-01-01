@@ -26,11 +26,14 @@ public class LevelTarget : MonoBehaviour
 
     public virtual void OnTargetHit()
     {
-        if (RopeDartManager.Instance.TryHitTarget())
-        {
-            LevelManager.Instance.OnTargetHit(_targetItem);
-            Destroy(gameObject);
-        }
+        // if (RopeDartManager.Instance.TryHitTarget())
+        // {
+        //     LevelManager.Instance.OnTargetHit(_targetItem);
+        //     Destroy(gameObject);
+        // }
+
+        LevelManager.Instance.OnTargetHit(_targetItem);
+        Destroy(gameObject);
     }
 
     public virtual void OnTargetExpire()

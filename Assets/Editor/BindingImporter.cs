@@ -87,7 +87,7 @@ public class BindingImporter : EditorWindow
                 if (string.IsNullOrWhiteSpace(line)) continue;
 
                 string[] columns = SplitCsvLine(line);
-                if (columns.Length < 12) continue;
+                if (columns.Length < 13) continue;
 
                 string idString = columns[0].Trim();
                 string nodeName = columns[1].Trim();
@@ -138,10 +138,11 @@ public class BindingImporter : EditorWindow
             Input = BindingGraphData.ParseInputType(columns[4].Trim()),
             UnitCost = int.TryParse(columns[5], out int totalCost) ? totalCost : 0,
             FlipsLeadAnchor = ParseBool(columns[6]),
-            ToNodeID = BindingGraphData.ParseNodeID(columns[7].Trim()),
-            Animation = columns[9].Trim(),
-            Nickname = columns[10].Trim(),
-            BasePoints = int.TryParse(columns[11], out int basePoints) ? basePoints : 0,
+            DefaultsToDark = ParseBool(columns[7]),
+            ToNodeID = BindingGraphData.ParseNodeID(columns[8].Trim()),
+            Animation = columns[10].Trim(),
+            Nickname = columns[11].Trim(),
+            BasePoints = int.TryParse(columns[12], out int basePoints) ? basePoints : 0,
         };
 
         node.Connections.Add(currentConnection);

@@ -494,8 +494,8 @@ GameObject:
   m_Component:
   - component: {fileID: 97455567}
   - component: {fileID: 97455566}
+  - component: {fileID: 97455571}
   - component: {fileID: 97455568}
-  - component: {fileID: 97455570}
   - component: {fileID: 97455569}
   m_Layer: 0
   m_Name: Player
@@ -516,6 +516,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: ec85e954d74586e40b16d1ff19ca4bd6, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::PlayerController
+  _ropeDartInputController: {fileID: 97455568}
 --- !u!4 &97455567
 Transform:
   m_ObjectHideFlags: 0
@@ -529,7 +530,7 @@ Transform:
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 1
   m_Children:
-  - {fileID: 687985288}
+  - {fileID: 549296319}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!114 &97455568
@@ -556,7 +557,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 314bb9cf3f68ffc49abbbf9b5910122b, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::BindingStack
---- !u!114 &97455570
+--- !u!114 &97455571
 MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
@@ -565,9 +566,14 @@ MonoBehaviour:
   m_GameObject: {fileID: 97455565}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 9b785fcd3de01f247aaa87f2dc9b3164, type: 3}
+  m_Script: {fileID: 11500000, guid: 20678771d9f641a43b7591cb9478f9ab, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::RopeDartManager
+  m_EditorClassIdentifier: Assembly-CSharp::RopeDartSystem
+  _ropeDartVisualManager: {fileID: 549296322}
+  _ropeDartInputController: {fileID: 97455568}
+  _bindingStack: {fileID: 97455569}
+  _ropeDartStatusUI: {fileID: 1304034486}
+  _scoringSystem: {fileID: 871311448}
 --- !u!1 &203992010
 GameObject:
   m_ObjectHideFlags: 0
@@ -1173,7 +1179,7 @@ GameObject:
   - component: {fileID: 549296320}
   - component: {fileID: 549296322}
   m_Layer: 0
-  m_Name: Player
+  m_Name: Visuals
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -1193,7 +1199,7 @@ Transform:
   m_ConstrainProportionsScale: 0
   m_Children:
   - {fileID: 1932477254}
-  m_Father: {fileID: 687985288}
+  m_Father: {fileID: 97455567}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!95 &549296320
 Animator:
@@ -1469,38 +1475,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: ab5c5221709dbae43899500a965a098c, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::SwapImageColorElement
---- !u!1 &687985287
-GameObject:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  serializedVersion: 6
-  m_Component:
-  - component: {fileID: 687985288}
-  m_Layer: 0
-  m_Name: Visuals
-  m_TagString: Untagged
-  m_Icon: {fileID: 0}
-  m_NavMeshLayer: 0
-  m_StaticEditorFlags: 0
-  m_IsActive: 1
---- !u!4 &687985288
-Transform:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 687985287}
-  serializedVersion: 2
-  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 0, y: 0, z: 0}
-  m_LocalScale: {x: 1, y: 1, z: 1}
-  m_ConstrainProportionsScale: 0
-  m_Children:
-  - {fileID: 549296319}
-  m_Father: {fileID: 97455567}
-  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &742501213
 GameObject:
   m_ObjectHideFlags: 0
@@ -2496,6 +2470,17 @@ SpriteRenderer:
   m_SpriteTileMode: 0
   m_WasSpriteAssigned: 1
   m_SpriteSortPoint: 0
+--- !u!114 &1304034486 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 1312105816454578928, guid: 97f6de313d636714bac014a9e212a188, type: 3}
+  m_PrefabInstance: {fileID: 7695022061705576830}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 67a778817153f5140b96ac2967fb0070, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::RopeDartStatusUI
 --- !u!1 &1534483882
 GameObject:
   m_ObjectHideFlags: 0

@@ -97,6 +97,7 @@ public class BindingGraphConnection
 
     // Outcomes
     public bool FlipsLeadAnchor;
+    public bool DefaultsToDark;
     public BindingID ToNodeID;
     public string Animation;
 
