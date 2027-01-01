@@ -50,7 +50,7 @@
                     "ToNodeID": 2,
                     "Animation": "Cast",
                     "Nickname": "Cast",
-                    "BasePoints": 5
+                    "BasePoints": 0
                 },
                 {
                     "ID": 10,
@@ -61,7 +61,7 @@
                     "ToNodeID": 2,
                     "Animation": "Elbow",
                     "Nickname": "Elbow Shot",
-                    "BasePoints": 10
+                    "BasePoints": 5
                 },
                 {
                     "ID": 11,
@@ -72,7 +72,7 @@
                     "ToNodeID": 2,
                     "Animation": "Knee",
                     "Nickname": "Knee Shot",
-                    "BasePoints": 10
+                    "BasePoints": 5
                 },
                 {
                     "ID": 20,
@@ -181,7 +181,7 @@
                     "ToNodeID": 2,
                     "Animation": "Cast",
                     "Nickname": "Cast",
-                    "BasePoints": 5
+                    "BasePoints": 0
                 },
                 {
                     "ID": 10,
@@ -192,7 +192,7 @@
                     "ToNodeID": 2,
                     "Animation": "Elbow",
                     "Nickname": "Elbow Shot",
-                    "BasePoints": 10
+                    "BasePoints": 5
                 },
                 {
                     "ID": 11,
@@ -203,7 +203,7 @@
                     "ToNodeID": 2,
                     "Animation": "Knee",
                     "Nickname": "Knee Shot",
-                    "BasePoints": 10
+                    "BasePoints": 5
                 },
                 {
                     "ID": 20,
@@ -233,14 +233,14 @@
             "ID": 10,
             "Connections": [
                 {
-                    "ID": 6,
+                    "ID": 1,
                     "Input": 0,
                     "UnitCost": 0,
                     "FlipsLeadAnchor": false,
                     "DefaultsToDark": false,
                     "ToNodeID": 1,
                     "Animation": "Spin",
-                    "Nickname": "Wrap",
+                    "Nickname": "Spin",
                     "BasePoints": 0
                 },
                 {
@@ -252,7 +252,7 @@
                     "ToNodeID": 2,
                     "Animation": "Cast",
                     "Nickname": "Cast",
-                    "BasePoints": 5
+                    "BasePoints": 0
                 },
                 {
                     "ID": 10,
@@ -263,7 +263,7 @@
                     "ToNodeID": 2,
                     "Animation": "Elbow",
                     "Nickname": "Elbow Shot",
-                    "BasePoints": 10
+                    "BasePoints": 5
                 },
                 {
                     "ID": 11,
@@ -274,7 +274,7 @@
                     "ToNodeID": 2,
                     "Animation": "Knee",
                     "Nickname": "Knee Shot",
-                    "BasePoints": 10
+                    "BasePoints": 5
                 },
                 {
                     "ID": 21,
@@ -304,14 +304,14 @@
             "ID": 20,
             "Connections": [
                 {
-                    "ID": 6,
+                    "ID": 1,
                     "Input": 0,
                     "UnitCost": 0,
                     "FlipsLeadAnchor": false,
                     "DefaultsToDark": false,
                     "ToNodeID": 1,
                     "Animation": "Spin",
-                    "Nickname": "Wrap",
+                    "Nickname": "Spin",
                     "BasePoints": 0
                 },
                 {
@@ -323,7 +323,7 @@
                     "ToNodeID": 2,
                     "Animation": "Cast",
                     "Nickname": "Cast",
-                    "BasePoints": 5
+                    "BasePoints": 0
                 },
                 {
                     "ID": 10,
@@ -334,7 +334,7 @@
                     "ToNodeID": 2,
                     "Animation": "Elbow",
                     "Nickname": "Elbow Shot",
-                    "BasePoints": 10
+                    "BasePoints": 5
                 },
                 {
                     "ID": 11,
@@ -345,7 +345,7 @@
                     "ToNodeID": 2,
                     "Animation": "Knee",
                     "Nickname": "Knee Shot",
-                    "BasePoints": 10
+                    "BasePoints": 5
                 },
                 {
                     "ID": 21,
@@ -375,14 +375,14 @@
             "ID": 11,
             "Connections": [
                 {
-                    "ID": 6,
+                    "ID": 1,
                     "Input": 0,
                     "UnitCost": 0,
                     "FlipsLeadAnchor": false,
                     "DefaultsToDark": false,
                     "ToNodeID": 1,
                     "Animation": "Spin",
-                    "Nickname": "Wrap",
+                    "Nickname": "Spin",
                     "BasePoints": 0
                 },
                 {
@@ -394,7 +394,7 @@
                     "ToNodeID": 2,
                     "Animation": "Cast",
                     "Nickname": "Cast",
-                    "BasePoints": 5
+                    "BasePoints": 0
                 },
                 {
                     "ID": 10,
@@ -405,7 +405,7 @@
                     "ToNodeID": 2,
                     "Animation": "Elbow",
                     "Nickname": "Elbow Shot",
-                    "BasePoints": 10
+                    "BasePoints": 5
                 },
                 {
                     "ID": 11,
@@ -416,7 +416,7 @@
                     "ToNodeID": 2,
                     "Animation": "Knee",
                     "Nickname": "Knee Shot",
-                    "BasePoints": 10
+                    "BasePoints": 5
                 },
                 {
                     "ID": 21,
@@ -446,14 +446,14 @@
             "ID": 21,
             "Connections": [
                 {
-                    "ID": 6,
+                    "ID": 1,
                     "Input": 0,
                     "UnitCost": 0,
                     "FlipsLeadAnchor": false,
                     "DefaultsToDark": false,
                     "ToNodeID": 1,
                     "Animation": "Spin",
-                    "Nickname": "Wrap",
+                    "Nickname": "Spin",
                     "BasePoints": 0
                 },
                 {
@@ -465,7 +465,7 @@
                     "ToNodeID": 2,
                     "Animation": "Cast",
                     "Nickname": "Cast",
-                    "BasePoints": 5
+                    "BasePoints": 0
                 },
                 {
                     "ID": 10,
@@ -476,7 +476,7 @@
                     "ToNodeID": 2,
                     "Animation": "Elbow",
                     "Nickname": "Elbow Shot",
-                    "BasePoints": 10
+                    "BasePoints": 5
                 },
                 {
                     "ID": 11,
@@ -487,7 +487,7 @@
                     "ToNodeID": 2,
                     "Animation": "Knee",
                     "Nickname": "Knee Shot",
-                    "BasePoints": 10
+                    "BasePoints": 5
                 },
                 {
                     "ID": 21,
@@ -517,14 +517,14 @@
             "ID": 12,
             "Connections": [
                 {
-                    "ID": 6,
+                    "ID": 1,
                     "Input": 0,
                     "UnitCost": 0,
                     "FlipsLeadAnchor": false,
                     "DefaultsToDark": false,
                     "ToNodeID": 1,
                     "Animation": "Spin",
-                    "Nickname": "Wrap",
+                    "Nickname": "Spin",
                     "BasePoints": 0
                 }
             ]
@@ -533,14 +533,14 @@
             "ID": 13,
             "Connections": [
                 {
-                    "ID": 6,
+                    "ID": 1,
                     "Input": 0,
                     "UnitCost": 0,
                     "FlipsLeadAnchor": false,
                     "DefaultsToDark": false,
                     "ToNodeID": 1,
                     "Animation": "Spin",
-                    "Nickname": "Wrap",
+                    "Nickname": "Spin",
                     "BasePoints": 0
                 }
             ]
@@ -576,7 +576,7 @@
                     "ToNodeID": 2,
                     "Animation": "Throw",
                     "Nickname": "Throw",
-                    "BasePoints": 5
+                    "BasePoints": 0
                 }
             ]
         }

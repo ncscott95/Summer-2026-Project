@@ -1,6 +1,5 @@
 using UnityEngine;
 using System.Collections.Generic;
-using TMPro;
 
 public class ScoringSystem : Singleton<ScoringSystem>
 {
@@ -23,44 +22,40 @@ public class ScoringSystem : Singleton<ScoringSystem>
     public int CurrentScore { get; private set; } = 0;
     public float CurrentMultiplier { get; private set; } = 1f;
 
-    [SerializeField] private TextMeshProUGUI _scoreText;
-    [SerializeField] private TextMeshProUGUI _multiplierText;
-    [SerializeField] private GameObject _queueContainer;
-    [SerializeField] private GameObject _queueEntryPrefab;
-
+    [SerializeField] private ScoreUI _scoreUI;
     private List<ScoreEntry> _scoreQueue = new List<ScoreEntry>();
+
+    public override void Awake()
+    {
+        base.Awake();
+
+        _scoreUI.Initialize(this);
+    }
 
     void Start()
     {
-        UpdateUI();
+        _scoreUI.UpdateUI();
     }
 
-    public void AddEntry(string entryName, float scoreValue)
+    public void AddEntry(string entryName, float scoreValue, bool incrementMultiplier)
     {
         _scoreQueue.Add(new ScoreEntry(entryName, scoreValue));
-        CurrentMultiplier = Mathf.Min(MaxMultiplier, CurrentMultiplier + MultiplierGainRate);
+        if (incrementMultiplier) CurrentMultiplier = Mathf.Min(MaxMultiplier, CurrentMultiplier + MultiplierGainRate);
 
-        GameObject queueEntry = Instantiate(_queueEntryPrefab, _queueContainer.transform);
-        TextMeshProUGUI queueEntryText = queueEntry.GetComponentInChildren<TextMeshProUGUI>();
-        if (queueEntryText != null) queueEntryText.text = $"{entryName}: +{scoreValue}";
-        
-        UpdateUI();
+        _scoreUI.UpdateUI();
     }
 
     public void DoMultiplierDecay()
     {
         CurrentMultiplier = Mathf.Max(1f, CurrentMultiplier - MultiplierDecayRate);
-        UpdateUI();
+        _scoreUI.UpdateUI();
     }
 
     public void ClearQueue()
     {
         _scoreQueue.Clear();
-        foreach (Transform child in _queueContainer.transform)
-        {
-            Destroy(child.gameObject);
-        }
-        UpdateUI();
+        _scoreUI.ClearQueue();
+        _scoreUI.UpdateUI();
     }
 
     public void ScoreHit(LevelTargetItem targetItem)
@@ -72,18 +67,9 @@ public class ScoringSystem : Singleton<ScoringSystem>
         }
 
         CurrentScore += Mathf.RoundToInt(totalScore * CurrentMultiplier);
-        UpdateUI();
 
         _scoreQueue.Clear();
-        foreach (Transform child in _queueContainer.transform)
-        {
-            Destroy(child.gameObject);
-        }
-    }
-
-    private void UpdateUI()
-    {
-        if (_multiplierText != null) _multiplierText.text = $"x{CurrentMultiplier:F1}";
-        if (_scoreText != null) _scoreText.text = CurrentScore.ToString();
+        _scoreUI.ClearQueue();
+        _scoreUI.UpdateUI();
     }
 }

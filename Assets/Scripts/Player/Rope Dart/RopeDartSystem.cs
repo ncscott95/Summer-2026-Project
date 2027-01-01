@@ -62,7 +62,7 @@ public class RopeDartSystem : Singleton<RopeDartSystem>
 
         _ropeDartStatusUI.UpdateStatusUI(_currentState.BindingStack, _currentState.PrimedBindingRange);
 
-        if (connection.BasePoints > 0) _scoringSystem.AddEntry(connection.Nickname, connection.BasePoints);
+        if (connection.BasePoints > 0) _scoringSystem.AddEntry(connection.Nickname, connection.BasePoints, true);
         else if (connection.ID == ConnectionID.Retrieve) _scoringSystem.ClearQueue();
         else if (connection.ID == ConnectionID.Spin) _scoringSystem.DoMultiplierDecay();
 
@@ -114,7 +114,7 @@ public class RopeDartSystem : Singleton<RopeDartSystem>
     public void OnTargetHit(LevelTargetItem targetItem)
     {
         _currentState.TargetsHit++;
-        _scoringSystem.AddEntry("Target Hit", targetItem.PointValue);
+        _scoringSystem.AddEntry("Target Hit", targetItem.PointValue, false);
     }
 
     public void StopSystem()

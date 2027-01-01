@@ -910,17 +910,6 @@ Transform:
   m_Children: []
   m_Father: {fileID: 1168681588}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!114 &440496504 stripped
-MonoBehaviour:
-  m_CorrespondingSourceObject: {fileID: 5058732663483015699, guid: 792c5afbd884cc540b30a0f9fe34ffe1, type: 3}
-  m_PrefabInstance: {fileID: 5834766853487477083}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 0}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: f4688fdb7df04437aeb418b961361dc5, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Unity.TextMeshPro::TMPro.TextMeshProUGUI
 --- !u!1 &466482545
 GameObject:
   m_ObjectHideFlags: 0
@@ -1564,11 +1553,6 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 742501213}
   m_CullTransparentMesh: 1
---- !u!1 &747405595 stripped
-GameObject:
-  m_CorrespondingSourceObject: {fileID: 4011851149542530838, guid: 792c5afbd884cc540b30a0f9fe34ffe1, type: 3}
-  m_PrefabInstance: {fileID: 5834766853487477083}
-  m_PrefabAsset: {fileID: 0}
 --- !u!1 &818580011
 GameObject:
   m_ObjectHideFlags: 0
@@ -1799,10 +1783,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: c770cf9ae000fb14e91fb3639b3b5c72, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::ScoringSystem
-  _scoreText: {fileID: 440496504}
-  _multiplierText: {fileID: 2127811010}
-  _queueContainer: {fileID: 747405595}
-  _queueEntryPrefab: {fileID: 8816803965001538014, guid: 0c09e13e433a6e34bb391374f4ab002a, type: 3}
+  _scoreUI: {fileID: 1227524115}
 --- !u!114 &871311449
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -2301,6 +2282,17 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1169231955}
   m_CullTransparentMesh: 1
+--- !u!114 &1227524115 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 7474239296915915625, guid: 792c5afbd884cc540b30a0f9fe34ffe1, type: 3}
+  m_PrefabInstance: {fileID: 5834766853487477083}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: c6e836a7cf806fe46ab2d60130b9a372, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::ScoreUI
 --- !u!1 &1268533193
 GameObject:
   m_ObjectHideFlags: 0
@@ -3330,17 +3322,6 @@ CapsuleCollider2D:
   m_Offset: {x: 0.25, y: 0}
   m_Size: {x: 0.5, y: 0.5}
   m_Direction: 1
---- !u!114 &2127811010 stripped
-MonoBehaviour:
-  m_CorrespondingSourceObject: {fileID: 1346556764059236858, guid: 792c5afbd884cc540b30a0f9fe34ffe1, type: 3}
-  m_PrefabInstance: {fileID: 5834766853487477083}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 0}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: f4688fdb7df04437aeb418b961361dc5, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Unity.TextMeshPro::TMPro.TextMeshProUGUI
 --- !u!1001 &5834766853487477083
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -3349,41 +3330,9 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 402160051}
     m_Modifications:
-    - target: {fileID: 1346556764059236858, guid: 792c5afbd884cc540b30a0f9fe34ffe1, type: 3}
-      propertyPath: m_fontColor.b
-      value: 0.39215687
-      objectReference: {fileID: 0}
-    - target: {fileID: 1346556764059236858, guid: 792c5afbd884cc540b30a0f9fe34ffe1, type: 3}
-      propertyPath: m_fontColor.g
-      value: 0.7058824
-      objectReference: {fileID: 0}
-    - target: {fileID: 1346556764059236858, guid: 792c5afbd884cc540b30a0f9fe34ffe1, type: 3}
-      propertyPath: m_fontColor.r
-      value: 0.91764706
-      objectReference: {fileID: 0}
-    - target: {fileID: 1346556764059236858, guid: 792c5afbd884cc540b30a0f9fe34ffe1, type: 3}
-      propertyPath: m_fontColor32.rgba
-      value: 4284789994
-      objectReference: {fileID: 0}
     - target: {fileID: 3209519423966647495, guid: 792c5afbd884cc540b30a0f9fe34ffe1, type: 3}
       propertyPath: m_Name
       value: Score UI
-      objectReference: {fileID: 0}
-    - target: {fileID: 5058732663483015699, guid: 792c5afbd884cc540b30a0f9fe34ffe1, type: 3}
-      propertyPath: m_fontColor.b
-      value: 0.39215687
-      objectReference: {fileID: 0}
-    - target: {fileID: 5058732663483015699, guid: 792c5afbd884cc540b30a0f9fe34ffe1, type: 3}
-      propertyPath: m_fontColor.g
-      value: 0.7058824
-      objectReference: {fileID: 0}
-    - target: {fileID: 5058732663483015699, guid: 792c5afbd884cc540b30a0f9fe34ffe1, type: 3}
-      propertyPath: m_fontColor.r
-      value: 0.91764706
-      objectReference: {fileID: 0}
-    - target: {fileID: 5058732663483015699, guid: 792c5afbd884cc540b30a0f9fe34ffe1, type: 3}
-      propertyPath: m_fontColor32.rgba
-      value: 4284789994
       objectReference: {fileID: 0}
     - target: {fileID: 6291662798461184211, guid: 792c5afbd884cc540b30a0f9fe34ffe1, type: 3}
       propertyPath: m_Pivot.x
