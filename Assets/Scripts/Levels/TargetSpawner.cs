@@ -30,6 +30,12 @@ public class TargetSpawner : MonoBehaviour
 
     public void SpawnNextTarget()
     {
+        if (_currentLevelData.LevelTargets == null || _currentLevelData.LevelTargets.Count == 0)
+        {
+            Debug.LogWarning("No targets defined for this level.");
+            return;
+        }
+
         SpawnTarget(_currentLevelData.LevelTargets[_currentTargetIndex]);
     }
 
