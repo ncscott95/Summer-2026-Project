@@ -1,7 +1,6 @@
 using UnityEngine;
 
-// TODO: maybe rename to RopeDartInputHandler
-public class RopeDartInputController : MonoBehaviour
+public class RopeDartInputHandler : MonoBehaviour
 {
     private static RopeDartSystem _ropeDartSystem;
     public void Initialize(RopeDartSystem system) => _ropeDartSystem = system;

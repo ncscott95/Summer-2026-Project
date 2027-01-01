@@ -2,9 +2,9 @@ using UnityEngine;
 
 public class RopeDartSystem : Singleton<RopeDartSystem>
 {
-    [SerializeField] private RopeDartVisualManager _ropeDartVisualManager;
-    [SerializeField] private RopeDartInputController _ropeDartInputController;
-    [SerializeField] private BindingStack _bindingStack;
+    [SerializeField] private RopeDartInputHandler _inputHandler;
+    [SerializeField] private RopeDartGraphHandler _graphHandler;
+    [SerializeField] private RopeDartAnimationHandler _animationHandler;
     [SerializeField] private RopeDartStatusUI _ropeDartStatusUI;
     private ScoringSystem _scoringSystem;
 
@@ -14,9 +14,9 @@ public class RopeDartSystem : Singleton<RopeDartSystem>
 
     public void InitializeSystem()
     {
-        _ropeDartVisualManager.Initialize(this);
-        _ropeDartInputController.Initialize(this);
-        _bindingStack.Initialize(this);
+        _animationHandler.Initialize(this);
+        _inputHandler.Initialize(this);
+        _graphHandler.Initialize(this);
 
         _scoringSystem = ScoringSystem.Instance;
     }
@@ -26,10 +26,10 @@ public class RopeDartSystem : Singleton<RopeDartSystem>
         _currentState.BufferedInput = InputType.Nothing;
         _currentState.BindingStack.Add(new BindingStackElement(BindingID.Idle, 0));
 
-        _ropeDartVisualManager.SetIsAnimating(true);
+        _animationHandler.SetIsAnimating(true);
 
         ExecuteInput(InputType.Start);
-        _ropeDartVisualManager.StartAnimation("Spin");
+        _animationHandler.StartAnimation("Spin");
     }
 
     public void SetBufferedInput(InputType input) => _currentState.BufferedInput = input;
@@ -41,21 +41,21 @@ public class RopeDartSystem : Singleton<RopeDartSystem>
 
     private BindingGraphConnection ExecuteInput(InputType input)
     {
-        BindingGraphConnection connection = _bindingStack.GetValidConnection(input);
+        BindingGraphConnection connection = _graphHandler.GetValidConnection(input);
         if (connection == null) return null;
 
         BindingStackElement newElement = new BindingStackElement(connection.ToNodeID, connection.UnitCost);
         _currentState.BindingStack.Add(newElement);
         if (connection.FlipsLeadAnchor) _currentState.IsLeadSide = !_currentState.IsLeadSide;
-        _bindingStack.ResolveStack(connection);
+        _graphHandler.ResolveStack(connection);
 
         if ((int)connection.ID >= 20 && (int)connection.ID < 30) // if connection is any type of wrap
         {
-            SetPrimedBindingRange(_bindingStack.DetectPrimedBindings());
-            bool shouldBeDark = _bindingStack.ShouldBeDark(connection);
+            SetPrimedBindingRange(_graphHandler.DetectPrimedBindings());
+            bool shouldBeDark = _graphHandler.ShouldBeDark(connection);
             if (shouldBeDark) 
             {
-                _ropeDartVisualManager.SetDarkTrigger();
+                _animationHandler.SetDarkTrigger();
                 connection.Nickname = "Dark " + connection.Nickname;
             }
         }
@@ -81,7 +81,7 @@ public class RopeDartSystem : Singleton<RopeDartSystem>
             return;
         }
 
-        Cleanup(connection, InputType.Nothing);
+        NextAnimation(connection, InputType.Nothing);
     }
 
     public void OnAnimationEnd()
@@ -94,21 +94,21 @@ public class RopeDartSystem : Singleton<RopeDartSystem>
         {
             connection = ExecuteInput(InputType.Nothing);
 
-            Cleanup(connection, InputType.TwineDown);
+            NextAnimation(connection, InputType.TwineDown);
         }
         else
         {
             connection = ExecuteInput(_currentState.BufferedInput);
             if (connection == null) connection = ExecuteInput(InputType.Nothing);
 
-            Cleanup(connection, InputType.Nothing);
+            NextAnimation(connection, InputType.Nothing);
         }
     }
 
-    public void Cleanup(BindingGraphConnection connection, InputType inputToBuffer)
+    public void NextAnimation(BindingGraphConnection connection, InputType inputToBuffer)
     {
         _currentState.BufferedInput = inputToBuffer;
-        _ropeDartVisualManager.NextAnimation(connection);
+        _animationHandler.NextAnimation(connection);
     }
 
     public void OnTargetHit(LevelTargetItem targetItem)
@@ -119,6 +119,6 @@ public class RopeDartSystem : Singleton<RopeDartSystem>
 
     public void StopSystem()
     {
-        _ropeDartVisualManager.SetIsAnimating(false);
+        _animationHandler.SetIsAnimating(false);
     }
 }

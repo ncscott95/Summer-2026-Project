@@ -516,7 +516,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: ec85e954d74586e40b16d1ff19ca4bd6, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::PlayerController
-  _ropeDartInputController: {fileID: 97455568}
+  _ropeDartInputHandler: {fileID: 97455568}
 --- !u!4 &97455567
 Transform:
   m_ObjectHideFlags: 0
@@ -569,9 +569,9 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 20678771d9f641a43b7591cb9478f9ab, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::RopeDartSystem
-  _ropeDartVisualManager: {fileID: 549296322}
-  _ropeDartInputController: {fileID: 97455568}
-  _bindingStack: {fileID: 97455569}
+  _inputHandler: {fileID: 97455568}
+  _graphHandler: {fileID: 97455569}
+  _animationHandler: {fileID: 549296322}
   _ropeDartStatusUI: {fileID: 1304034486}
 --- !u!1 &203992010
 GameObject:

@@ -2,8 +2,7 @@ using UnityEngine;
 using System.Collections.Generic;
 using System.Linq;
 
-// TODO: maybe rename to RopeDartGraphConnectionHandler
-public class BindingStack : MonoBehaviour
+public class RopeDartGraphHandler : MonoBehaviour
 {
     private static RopeDartSystem _ropeDartSystem;
     public void Initialize(RopeDartSystem system) => _ropeDartSystem = system;

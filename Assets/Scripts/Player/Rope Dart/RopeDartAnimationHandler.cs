@@ -1,8 +1,7 @@
 using System.Collections;
 using UnityEngine;
 
-// TODO: probably rename to RopeDartAnimationHandler
-public class RopeDartVisualManager : MonoBehaviour
+public class RopeDartAnimationHandler : MonoBehaviour
 {
     private static RopeDartSystem _ropeDartSystem;
     public void Initialize(RopeDartSystem system) => _ropeDartSystem = system;
