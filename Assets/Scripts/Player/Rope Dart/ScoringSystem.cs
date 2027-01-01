@@ -6,12 +6,12 @@ public class ScoringSystem : Singleton<ScoringSystem>
 {
     struct ScoreEntry
     {
-        public string BindingId;
+        public string EntryName;
         public float ScoreValue;
 
-        public ScoreEntry(string bindingId, float scoreValue)
+        public ScoreEntry(string entryName, float scoreValue)
         {
-            BindingId = bindingId;
+            EntryName = entryName;
             ScoreValue = scoreValue;
         }
     }
@@ -35,14 +35,14 @@ public class ScoringSystem : Singleton<ScoringSystem>
         UpdateUI();
     }
 
-    public void AddBinding(string bindingId, float scoreValue)
+    public void AddEntry(string entryName, float scoreValue)
     {
-        _scoreQueue.Add(new ScoreEntry(bindingId, scoreValue));
+        _scoreQueue.Add(new ScoreEntry(entryName, scoreValue));
         CurrentMultiplier = Mathf.Min(MaxMultiplier, CurrentMultiplier + MultiplierGainRate);
 
         GameObject queueEntry = Instantiate(_queueEntryPrefab, _queueContainer.transform);
         TextMeshProUGUI queueEntryText = queueEntry.GetComponentInChildren<TextMeshProUGUI>();
-        if (queueEntryText != null) queueEntryText.text = $"{bindingId}: +{scoreValue}";
+        if (queueEntryText != null) queueEntryText.text = $"{entryName}: +{scoreValue}";
         
         UpdateUI();
     }

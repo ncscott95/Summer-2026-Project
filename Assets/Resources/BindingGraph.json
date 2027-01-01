@@ -1,1369 +1,534 @@
 {
     "Nodes": [
         {
-            "NodeId": "Idle",
-            "DoesDecay": false,
+            "ID": 0,
             "Connections": [
                 {
-                    "Nickname": "Spin",
-                    "Input": "(Start)",
+                    "ID": 0,
+                    "Input": -1,
                     "UnitCost": 0,
-                    "IsLeadSideValid": true,
-                    "IsAnchorSideValid": true,
-                    "IsDownSpinValid": true,
-                    "IsUpSpinValid": true,
-                    "IsWallPlaneValid": true,
-                    "IsDarkPlaneValid": true,
-                    "IsCoilingNeeded": false,
-                    "IsStalledNeeded": false,
                     "FlipsLeadAnchor": false,
-                    "FlipsDownUp": false,
-                    "FlipsWallDark": false,
-                    "SetsCoiling": false,
-                    "NodeSequence": [
-                        {
-                            "NodeId": "Spin",
-                            "UnitCost": 0
-                        }
-                    ],
+                    "ToNodeID": 1,
                     "Animation": "Spin",
+                    "Nickname": "Spin",
                     "BasePoints": 0
                 },
                 {
-                    "Nickname": "Spin",
-                    "Input": "(Nothing)",
+                    "ID": 1,
+                    "Input": 0,
                     "UnitCost": 0,
-                    "IsLeadSideValid": true,
-                    "IsAnchorSideValid": true,
-                    "IsDownSpinValid": false,
-                    "IsUpSpinValid": false,
-                    "IsWallPlaneValid": false,
-                    "IsDarkPlaneValid": false,
-                    "IsCoilingNeeded": false,
-                    "IsStalledNeeded": false,
                     "FlipsLeadAnchor": false,
-                    "FlipsDownUp": false,
-                    "FlipsWallDark": false,
-                    "SetsCoiling": false,
-                    "NodeSequence": [
-                        {
-                            "NodeId": "Spin",
-                            "UnitCost": 0
-                        }
-                    ],
+                    "ToNodeID": 1,
                     "Animation": "Spin",
+                    "Nickname": "Spin",
                     "BasePoints": 0
                 }
             ]
         },
         {
-            "NodeId": "Spin",
-            "DoesDecay": false,
+            "ID": 1,
             "Connections": [
                 {
-                    "Nickname": "Continue Spin",
-                    "Input": "(Nothing)",
+                    "ID": 1,
+                    "Input": 0,
                     "UnitCost": 0,
-                    "IsLeadSideValid": true,
-                    "IsAnchorSideValid": true,
-                    "IsDownSpinValid": true,
-                    "IsUpSpinValid": true,
-                    "IsWallPlaneValid": true,
-                    "IsDarkPlaneValid": true,
-                    "IsCoilingNeeded": false,
-                    "IsStalledNeeded": false,
                     "FlipsLeadAnchor": false,
-                    "FlipsDownUp": false,
-                    "FlipsWallDark": false,
-                    "SetsCoiling": false,
-                    "NodeSequence": [
-                        {
-                            "NodeId": "Spin",
-                            "UnitCost": 0
-                        }
-                    ],
+                    "ToNodeID": 1,
                     "Animation": "Spin",
+                    "Nickname": "Spin",
                     "BasePoints": 0
                 },
                 {
-                    "Nickname": "Cast",
-                    "Input": "Cast",
+                    "ID": 2,
+                    "Input": 1,
                     "UnitCost": 0,
-                    "IsLeadSideValid": true,
-                    "IsAnchorSideValid": true,
-                    "IsDownSpinValid": false,
-                    "IsUpSpinValid": false,
-                    "IsWallPlaneValid": false,
-                    "IsDarkPlaneValid": false,
-                    "IsCoilingNeeded": false,
-                    "IsStalledNeeded": false,
                     "FlipsLeadAnchor": true,
-                    "FlipsDownUp": false,
-                    "FlipsWallDark": false,
-                    "SetsCoiling": false,
-                    "NodeSequence": [
-                        {
-                            "NodeId": "Cast",
-                            "UnitCost": 0
-                        }
-                    ],
+                    "ToNodeID": 2,
                     "Animation": "Cast",
+                    "Nickname": "Cast",
                     "BasePoints": 0
                 },
                 {
-                    "Nickname": "Elbow Shot",
-                    "Input": "Twine Back",
+                    "ID": 20,
+                    "Input": 14,
                     "UnitCost": 1,
-                    "IsLeadSideValid": true,
-                    "IsAnchorSideValid": true,
-                    "IsDownSpinValid": true,
-                    "IsUpSpinValid": true,
-                    "IsWallPlaneValid": true,
-                    "IsDarkPlaneValid": true,
-                    "IsCoilingNeeded": false,
-                    "IsStalledNeeded": false,
                     "FlipsLeadAnchor": true,
-                    "FlipsDownUp": false,
-                    "FlipsWallDark": false,
-                    "SetsCoiling": false,
-                    "NodeSequence": [
-                        {
-                            "NodeId": "Cast",
-                            "UnitCost": 1
-                        }
-                    ],
+                    "ToNodeID": 2,
                     "Animation": "Elbow",
+                    "Nickname": "Elbow Shot",
                     "BasePoints": 5
                 },
                 {
-                    "Nickname": "Knee Shot",
-                    "Input": "",
+                    "ID": 21,
+                    "Input": -2,
                     "UnitCost": 1,
-                    "IsLeadSideValid": true,
-                    "IsAnchorSideValid": true,
-                    "IsDownSpinValid": true,
-                    "IsUpSpinValid": true,
-                    "IsWallPlaneValid": true,
-                    "IsDarkPlaneValid": true,
-                    "IsCoilingNeeded": false,
-                    "IsStalledNeeded": false,
                     "FlipsLeadAnchor": false,
-                    "FlipsDownUp": false,
-                    "FlipsWallDark": false,
-                    "SetsCoiling": false,
-                    "NodeSequence": [
-                        {
-                            "NodeId": "Cast",
-                            "UnitCost": 1
-                        }
-                    ],
+                    "ToNodeID": 2,
                     "Animation": "Knee",
+                    "Nickname": "Knee Shot",
                     "BasePoints": 5
                 },
                 {
-                    "Nickname": "Dragon",
-                    "Input": "Twine Down",
+                    "ID": 10,
+                    "Input": 12,
                     "UnitCost": 1,
-                    "IsLeadSideValid": true,
-                    "IsAnchorSideValid": true,
-                    "IsDownSpinValid": true,
-                    "IsUpSpinValid": true,
-                    "IsWallPlaneValid": true,
-                    "IsDarkPlaneValid": true,
-                    "IsCoilingNeeded": false,
-                    "IsStalledNeeded": false,
                     "FlipsLeadAnchor": false,
-                    "FlipsDownUp": false,
-                    "FlipsWallDark": false,
-                    "SetsCoiling": false,
-                    "NodeSequence": [
-                        {
-                            "NodeId": "Dragon",
-                            "UnitCost": 1
-                        }
-                    ],
+                    "ToNodeID": 10,
                     "Animation": "Dragon",
+                    "Nickname": "Dragon",
                     "BasePoints": 10
                 },
                 {
-                    "Nickname": "Necklace",
-                    "Input": "Twine Up",
+                    "ID": 11,
+                    "Input": 11,
                     "UnitCost": 1,
-                    "IsLeadSideValid": true,
-                    "IsAnchorSideValid": true,
-                    "IsDownSpinValid": true,
-                    "IsUpSpinValid": true,
-                    "IsWallPlaneValid": true,
-                    "IsDarkPlaneValid": true,
-                    "IsCoilingNeeded": false,
-                    "IsStalledNeeded": false,
                     "FlipsLeadAnchor": false,
-                    "FlipsDownUp": false,
-                    "FlipsWallDark": false,
-                    "SetsCoiling": false,
-                    "NodeSequence": [
-                        {
-                            "NodeId": "Necklace",
-                            "UnitCost": 1
-                        }
-                    ],
+                    "ToNodeID": 11,
                     "Animation": "Necklace",
+                    "Nickname": "Necklace",
                     "BasePoints": 10
                 }
             ]
         },
         {
-            "NodeId": "Cast",
-            "DoesDecay": false,
+            "ID": 2,
             "Connections": [
                 {
-                    "Nickname": "Retrieve",
-                    "Input": "(Nothing)",
+                    "ID": 3,
+                    "Input": 0,
                     "UnitCost": 0,
-                    "IsLeadSideValid": true,
-                    "IsAnchorSideValid": true,
-                    "IsDownSpinValid": true,
-                    "IsUpSpinValid": true,
-                    "IsWallPlaneValid": true,
-                    "IsDarkPlaneValid": true,
-                    "IsCoilingNeeded": false,
-                    "IsStalledNeeded": false,
                     "FlipsLeadAnchor": false,
-                    "FlipsDownUp": false,
-                    "FlipsWallDark": false,
-                    "SetsCoiling": false,
-                    "NodeSequence": [
-                        {
-                            "NodeId": "Retrieve",
-                            "UnitCost": 0
-                        }
-                    ],
+                    "ToNodeID": 3,
                     "Animation": "Retrieve",
+                    "Nickname": "Retrieve",
                     "BasePoints": 0
                 },
                 {
-                    "Nickname": "Scorpion",
-                    "Input": "",
+                    "ID": 12,
+                    "Input": -2,
                     "UnitCost": 1,
-                    "IsLeadSideValid": true,
-                    "IsAnchorSideValid": true,
-                    "IsDownSpinValid": true,
-                    "IsUpSpinValid": true,
-                    "IsWallPlaneValid": true,
-                    "IsDarkPlaneValid": true,
-                    "IsCoilingNeeded": false,
-                    "IsStalledNeeded": false,
                     "FlipsLeadAnchor": false,
-                    "FlipsDownUp": false,
-                    "FlipsWallDark": false,
-                    "SetsCoiling": false,
-                    "NodeSequence": [
-                        {
-                            "NodeId": "Scorpion",
-                            "UnitCost": 1
-                        }
-                    ],
+                    "ToNodeID": 12,
                     "Animation": "Scorpion",
+                    "Nickname": "Scorpion",
                     "BasePoints": 10
                 },
                 {
-                    "Nickname": "Belt",
-                    "Input": "",
+                    "ID": 13,
+                    "Input": -2,
                     "UnitCost": 1,
-                    "IsLeadSideValid": true,
-                    "IsAnchorSideValid": true,
-                    "IsDownSpinValid": true,
-                    "IsUpSpinValid": true,
-                    "IsWallPlaneValid": true,
-                    "IsDarkPlaneValid": true,
-                    "IsCoilingNeeded": false,
-                    "IsStalledNeeded": false,
                     "FlipsLeadAnchor": false,
-                    "FlipsDownUp": false,
-                    "FlipsWallDark": false,
-                    "SetsCoiling": false,
-                    "NodeSequence": [
-                        {
-                            "NodeId": "Belt",
-                            "UnitCost": 1
-                        }
-                    ],
+                    "ToNodeID": 13,
                     "Animation": "Belt",
+                    "Nickname": "Belt",
                     "BasePoints": 10
                 },
                 {
-                    "Nickname": "Manacle",
-                    "Input": "",
-                    "UnitCost": 3,
-                    "IsLeadSideValid": true,
-                    "IsAnchorSideValid": true,
-                    "IsDownSpinValid": true,
-                    "IsUpSpinValid": true,
-                    "IsWallPlaneValid": true,
-                    "IsDarkPlaneValid": true,
-                    "IsCoilingNeeded": false,
-                    "IsStalledNeeded": false,
+                    "ID": 14,
+                    "Input": -2,
+                    "UnitCost": 2,
                     "FlipsLeadAnchor": false,
-                    "FlipsDownUp": false,
-                    "FlipsWallDark": false,
-                    "SetsCoiling": false,
-                    "NodeSequence": [
-                        {
-                            "NodeId": "Manacle",
-                            "UnitCost": 3
-                        }
-                    ],
+                    "ToNodeID": 14,
                     "Animation": "Manacle",
+                    "Nickname": "Manacle",
                     "BasePoints": 20
                 },
                 {
-                    "Nickname": "Overlord",
-                    "Input": "",
-                    "UnitCost": 3,
-                    "IsLeadSideValid": true,
-                    "IsAnchorSideValid": true,
-                    "IsDownSpinValid": true,
-                    "IsUpSpinValid": true,
-                    "IsWallPlaneValid": true,
-                    "IsDarkPlaneValid": true,
-                    "IsCoilingNeeded": false,
-                    "IsStalledNeeded": false,
+                    "ID": 15,
+                    "Input": -2,
+                    "UnitCost": 2,
                     "FlipsLeadAnchor": false,
-                    "FlipsDownUp": false,
-                    "FlipsWallDark": false,
-                    "SetsCoiling": false,
-                    "NodeSequence": [
-                        {
-                            "NodeId": "Overlord",
-                            "UnitCost": 3
-                        }
-                    ],
+                    "ToNodeID": 15,
                     "Animation": "Overlord",
+                    "Nickname": "Overlord",
                     "BasePoints": 20
                 }
             ]
         },
         {
-            "NodeId": "Retrieve",
-            "DoesDecay": false,
+            "ID": 3,
             "Connections": [
                 {
+                    "ID": 1,
+                    "Input": 0,
+                    "UnitCost": 0,
+                    "FlipsLeadAnchor": false,
+                    "ToNodeID": 1,
+                    "Animation": "Spin",
                     "Nickname": "Spin",
-                    "Input": "(Nothing)",
-                    "UnitCost": 0,
-                    "IsLeadSideValid": true,
-                    "IsAnchorSideValid": true,
-                    "IsDownSpinValid": true,
-                    "IsUpSpinValid": true,
-                    "IsWallPlaneValid": true,
-                    "IsDarkPlaneValid": true,
-                    "IsCoilingNeeded": false,
-                    "IsStalledNeeded": false,
-                    "FlipsLeadAnchor": false,
-                    "FlipsDownUp": false,
-                    "FlipsWallDark": false,
-                    "SetsCoiling": false,
-                    "NodeSequence": [
-                        {
-                            "NodeId": "Spin",
-                            "UnitCost": 0
-                        }
-                    ],
-                    "Animation": "Spin",
                     "BasePoints": 0
                 },
                 {
-                    "Nickname": "Cast",
-                    "Input": "Cast",
+                    "ID": 2,
+                    "Input": 1,
                     "UnitCost": 0,
-                    "IsLeadSideValid": true,
-                    "IsAnchorSideValid": true,
-                    "IsDownSpinValid": true,
-                    "IsUpSpinValid": true,
-                    "IsWallPlaneValid": true,
-                    "IsDarkPlaneValid": true,
-                    "IsCoilingNeeded": false,
-                    "IsStalledNeeded": false,
                     "FlipsLeadAnchor": true,
-                    "FlipsDownUp": false,
-                    "FlipsWallDark": false,
-                    "SetsCoiling": false,
-                    "NodeSequence": [
-                        {
-                            "NodeId": "Cast",
-                            "UnitCost": 0
-                        }
-                    ],
+                    "ToNodeID": 2,
                     "Animation": "Cast",
+                    "Nickname": "Cast",
                     "BasePoints": 0
                 },
                 {
-                    "Nickname": "Elbow Shot",
-                    "Input": "Twine Back",
+                    "ID": 20,
+                    "Input": 14,
                     "UnitCost": 1,
-                    "IsLeadSideValid": true,
-                    "IsAnchorSideValid": true,
-                    "IsDownSpinValid": true,
-                    "IsUpSpinValid": true,
-                    "IsWallPlaneValid": true,
-                    "IsDarkPlaneValid": true,
-                    "IsCoilingNeeded": false,
-                    "IsStalledNeeded": false,
                     "FlipsLeadAnchor": true,
-                    "FlipsDownUp": false,
-                    "FlipsWallDark": false,
-                    "SetsCoiling": false,
-                    "NodeSequence": [
-                        {
-                            "NodeId": "Cast",
-                            "UnitCost": 1
-                        }
-                    ],
+                    "ToNodeID": 2,
                     "Animation": "Elbow",
+                    "Nickname": "Elbow Shot",
                     "BasePoints": 5
                 },
                 {
-                    "Nickname": "Knee Shot",
-                    "Input": "",
+                    "ID": 21,
+                    "Input": -2,
                     "UnitCost": 1,
-                    "IsLeadSideValid": true,
-                    "IsAnchorSideValid": true,
-                    "IsDownSpinValid": true,
-                    "IsUpSpinValid": true,
-                    "IsWallPlaneValid": true,
-                    "IsDarkPlaneValid": true,
-                    "IsCoilingNeeded": false,
-                    "IsStalledNeeded": false,
                     "FlipsLeadAnchor": false,
-                    "FlipsDownUp": false,
-                    "FlipsWallDark": false,
-                    "SetsCoiling": false,
-                    "NodeSequence": [
-                        {
-                            "NodeId": "Cast",
-                            "UnitCost": 1
-                        }
-                    ],
+                    "ToNodeID": 2,
                     "Animation": "Knee",
+                    "Nickname": "Knee Shot",
                     "BasePoints": 5
                 },
                 {
-                    "Nickname": "Dragon",
-                    "Input": "Twine Down",
+                    "ID": 10,
+                    "Input": 12,
                     "UnitCost": 1,
-                    "IsLeadSideValid": true,
-                    "IsAnchorSideValid": true,
-                    "IsDownSpinValid": false,
-                    "IsUpSpinValid": false,
-                    "IsWallPlaneValid": false,
-                    "IsDarkPlaneValid": false,
-                    "IsCoilingNeeded": false,
-                    "IsStalledNeeded": false,
                     "FlipsLeadAnchor": false,
-                    "FlipsDownUp": false,
-                    "FlipsWallDark": false,
-                    "SetsCoiling": false,
-                    "NodeSequence": [
-                        {
-                            "NodeId": "Dragon",
-                            "UnitCost": 1
-                        }
-                    ],
+                    "ToNodeID": 10,
                     "Animation": "Dragon",
+                    "Nickname": "Dragon",
                     "BasePoints": 10
                 },
                 {
-                    "Nickname": "Necklace",
-                    "Input": "Twine Up",
+                    "ID": 11,
+                    "Input": 11,
                     "UnitCost": 1,
-                    "IsLeadSideValid": true,
-                    "IsAnchorSideValid": true,
-                    "IsDownSpinValid": false,
-                    "IsUpSpinValid": false,
-                    "IsWallPlaneValid": false,
-                    "IsDarkPlaneValid": false,
-                    "IsCoilingNeeded": false,
-                    "IsStalledNeeded": false,
                     "FlipsLeadAnchor": false,
-                    "FlipsDownUp": false,
-                    "FlipsWallDark": false,
-                    "SetsCoiling": false,
-                    "NodeSequence": [
-                        {
-                            "NodeId": "Necklace",
-                            "UnitCost": 1
-                        }
-                    ],
+                    "ToNodeID": 11,
                     "Animation": "Necklace",
+                    "Nickname": "Necklace",
                     "BasePoints": 10
                 }
             ]
         },
         {
-            "NodeId": "Dragon",
-            "DoesDecay": false,
+            "ID": 10,
             "Connections": [
                 {
-                    "Nickname": "Wrap",
-                    "Input": "(Nothing)",
+                    "ID": 6,
+                    "Input": 0,
                     "UnitCost": 0,
-                    "IsLeadSideValid": true,
-                    "IsAnchorSideValid": true,
-                    "IsDownSpinValid": true,
-                    "IsUpSpinValid": true,
-                    "IsWallPlaneValid": true,
-                    "IsDarkPlaneValid": true,
-                    "IsCoilingNeeded": false,
-                    "IsStalledNeeded": false,
                     "FlipsLeadAnchor": false,
-                    "FlipsDownUp": false,
-                    "FlipsWallDark": false,
-                    "SetsCoiling": false,
-                    "NodeSequence": [
-                        {
-                            "NodeId": "Spin",
-                            "UnitCost": 0
-                        }
-                    ],
+                    "ToNodeID": 1,
                     "Animation": "Spin",
+                    "Nickname": "Wrap",
                     "BasePoints": 0
                 },
                 {
-                    "Nickname": "Cast",
-                    "Input": "Cast",
-                    "UnitCost": 1,
-                    "IsLeadSideValid": true,
-                    "IsAnchorSideValid": true,
-                    "IsDownSpinValid": false,
-                    "IsUpSpinValid": false,
-                    "IsWallPlaneValid": false,
-                    "IsDarkPlaneValid": false,
-                    "IsCoilingNeeded": false,
-                    "IsStalledNeeded": false,
+                    "ID": 2,
+                    "Input": 1,
+                    "UnitCost": 0,
                     "FlipsLeadAnchor": true,
-                    "FlipsDownUp": false,
-                    "FlipsWallDark": false,
-                    "SetsCoiling": false,
-                    "NodeSequence": [
-                        {
-                            "NodeId": "Cast",
-                            "UnitCost": 1
-                        }
-                    ],
+                    "ToNodeID": 2,
                     "Animation": "Cast",
-                    "BasePoints": 5
+                    "Nickname": "Cast",
+                    "BasePoints": 0
                 },
                 {
-                    "Nickname": "Elbow Shot",
-                    "Input": "Twine Back",
+                    "ID": 20,
+                    "Input": 14,
                     "UnitCost": 1,
-                    "IsLeadSideValid": true,
-                    "IsAnchorSideValid": true,
-                    "IsDownSpinValid": false,
-                    "IsUpSpinValid": false,
-                    "IsWallPlaneValid": false,
-                    "IsDarkPlaneValid": false,
-                    "IsCoilingNeeded": false,
-                    "IsStalledNeeded": false,
                     "FlipsLeadAnchor": true,
-                    "FlipsDownUp": false,
-                    "FlipsWallDark": false,
-                    "SetsCoiling": false,
-                    "NodeSequence": [
-                        {
-                            "NodeId": "Cast",
-                            "UnitCost": 1
-                        }
-                    ],
+                    "ToNodeID": 2,
                     "Animation": "Elbow",
+                    "Nickname": "Elbow Shot",
                     "BasePoints": 5
                 },
                 {
-                    "Nickname": "Knee Shot",
-                    "Input": "",
+                    "ID": 21,
+                    "Input": -2,
                     "UnitCost": 1,
-                    "IsLeadSideValid": true,
-                    "IsAnchorSideValid": true,
-                    "IsDownSpinValid": true,
-                    "IsUpSpinValid": true,
-                    "IsWallPlaneValid": true,
-                    "IsDarkPlaneValid": true,
-                    "IsCoilingNeeded": false,
-                    "IsStalledNeeded": false,
                     "FlipsLeadAnchor": false,
-                    "FlipsDownUp": false,
-                    "FlipsWallDark": false,
-                    "SetsCoiling": false,
-                    "NodeSequence": [
-                        {
-                            "NodeId": "Cast",
-                            "UnitCost": 1
-                        }
-                    ],
+                    "ToNodeID": 2,
                     "Animation": "Knee",
+                    "Nickname": "Knee Shot",
                     "BasePoints": 5
                 },
                 {
-                    "Nickname": "Necklace",
-                    "Input": "Twine Up",
+                    "ID": 11,
+                    "Input": 11,
                     "UnitCost": 1,
-                    "IsLeadSideValid": true,
-                    "IsAnchorSideValid": true,
-                    "IsDownSpinValid": false,
-                    "IsUpSpinValid": false,
-                    "IsWallPlaneValid": false,
-                    "IsDarkPlaneValid": false,
-                    "IsCoilingNeeded": false,
-                    "IsStalledNeeded": false,
                     "FlipsLeadAnchor": false,
-                    "FlipsDownUp": false,
-                    "FlipsWallDark": false,
-                    "SetsCoiling": false,
-                    "NodeSequence": [
-                        {
-                            "NodeId": "Necklace",
-                            "UnitCost": 1
-                        }
-                    ],
+                    "ToNodeID": 11,
                     "Animation": "Necklace",
-                    "BasePoints": 15
+                    "Nickname": "Necklace",
+                    "BasePoints": 10
                 },
                 {
+                    "ID": 22,
+                    "Input": -2,
+                    "UnitCost": 0,
+                    "FlipsLeadAnchor": false,
+                    "ToNodeID": 2,
+                    "Animation": "",
                     "Nickname": "Dragon Shot",
-                    "Input": "",
-                    "UnitCost": 0,
-                    "IsLeadSideValid": true,
-                    "IsAnchorSideValid": true,
-                    "IsDownSpinValid": true,
-                    "IsUpSpinValid": true,
-                    "IsWallPlaneValid": true,
-                    "IsDarkPlaneValid": true,
-                    "IsCoilingNeeded": false,
-                    "IsStalledNeeded": false,
-                    "FlipsLeadAnchor": false,
-                    "FlipsDownUp": false,
-                    "FlipsWallDark": false,
-                    "SetsCoiling": false,
-                    "NodeSequence": [
-                        {
-                            "NodeId": "Cast",
-                            "UnitCost": 0
-                        }
-                    ],
-                    "Animation": "",
                     "BasePoints": 10
                 }
             ]
         },
         {
-            "NodeId": "D Dragon",
-            "DoesDecay": false,
+            "ID": 20,
             "Connections": [
                 {
-                    "Nickname": "Wrap",
-                    "Input": "(Nothing)",
+                    "ID": 6,
+                    "Input": 0,
                     "UnitCost": 0,
-                    "IsLeadSideValid": true,
-                    "IsAnchorSideValid": true,
-                    "IsDownSpinValid": false,
-                    "IsUpSpinValid": false,
-                    "IsWallPlaneValid": false,
-                    "IsDarkPlaneValid": false,
-                    "IsCoilingNeeded": false,
-                    "IsStalledNeeded": false,
                     "FlipsLeadAnchor": false,
-                    "FlipsDownUp": false,
-                    "FlipsWallDark": false,
-                    "SetsCoiling": false,
-                    "NodeSequence": [
-                        {
-                            "NodeId": "Spin",
-                            "UnitCost": 0
-                        }
-                    ],
+                    "ToNodeID": 1,
                     "Animation": "Spin",
+                    "Nickname": "Wrap",
                     "BasePoints": 0
                 },
                 {
-                    "Nickname": "Cast",
-                    "Input": "Cast",
-                    "UnitCost": 1,
-                    "IsLeadSideValid": true,
-                    "IsAnchorSideValid": true,
-                    "IsDownSpinValid": false,
-                    "IsUpSpinValid": false,
-                    "IsWallPlaneValid": false,
-                    "IsDarkPlaneValid": false,
-                    "IsCoilingNeeded": false,
-                    "IsStalledNeeded": false,
+                    "ID": 2,
+                    "Input": 1,
+                    "UnitCost": 0,
                     "FlipsLeadAnchor": true,
-                    "FlipsDownUp": false,
-                    "FlipsWallDark": false,
-                    "SetsCoiling": false,
-                    "NodeSequence": [
-                        {
-                            "NodeId": "Cast",
-                            "UnitCost": 1
-                        }
-                    ],
+                    "ToNodeID": 2,
                     "Animation": "Cast",
-                    "BasePoints": 5
+                    "Nickname": "Cast",
+                    "BasePoints": 0
                 },
                 {
-                    "Nickname": "Elbow Shot",
-                    "Input": "Twine Back",
+                    "ID": 20,
+                    "Input": 14,
                     "UnitCost": 1,
-                    "IsLeadSideValid": true,
-                    "IsAnchorSideValid": true,
-                    "IsDownSpinValid": false,
-                    "IsUpSpinValid": false,
-                    "IsWallPlaneValid": false,
-                    "IsDarkPlaneValid": false,
-                    "IsCoilingNeeded": false,
-                    "IsStalledNeeded": false,
                     "FlipsLeadAnchor": true,
-                    "FlipsDownUp": false,
-                    "FlipsWallDark": false,
-                    "SetsCoiling": false,
-                    "NodeSequence": [
-                        {
-                            "NodeId": "Cast",
-                            "UnitCost": 1
-                        }
-                    ],
+                    "ToNodeID": 2,
                     "Animation": "Elbow",
+                    "Nickname": "Elbow Shot",
                     "BasePoints": 5
                 },
                 {
-                    "Nickname": "Knee Shot",
-                    "Input": "",
+                    "ID": 21,
+                    "Input": -2,
                     "UnitCost": 1,
-                    "IsLeadSideValid": true,
-                    "IsAnchorSideValid": true,
-                    "IsDownSpinValid": true,
-                    "IsUpSpinValid": true,
-                    "IsWallPlaneValid": true,
-                    "IsDarkPlaneValid": true,
-                    "IsCoilingNeeded": false,
-                    "IsStalledNeeded": false,
                     "FlipsLeadAnchor": false,
-                    "FlipsDownUp": false,
-                    "FlipsWallDark": false,
-                    "SetsCoiling": false,
-                    "NodeSequence": [
-                        {
-                            "NodeId": "Cast",
-                            "UnitCost": 1
-                        }
-                    ],
+                    "ToNodeID": 2,
                     "Animation": "Knee",
+                    "Nickname": "Knee Shot",
                     "BasePoints": 5
                 },
                 {
-                    "Nickname": "Necklace",
-                    "Input": "Twine Up",
+                    "ID": 11,
+                    "Input": 11,
                     "UnitCost": 1,
-                    "IsLeadSideValid": true,
-                    "IsAnchorSideValid": true,
-                    "IsDownSpinValid": false,
-                    "IsUpSpinValid": false,
-                    "IsWallPlaneValid": false,
-                    "IsDarkPlaneValid": false,
-                    "IsCoilingNeeded": false,
-                    "IsStalledNeeded": false,
                     "FlipsLeadAnchor": false,
-                    "FlipsDownUp": false,
-                    "FlipsWallDark": false,
-                    "SetsCoiling": false,
-                    "NodeSequence": [
-                        {
-                            "NodeId": "Necklace",
-                            "UnitCost": 1
-                        }
-                    ],
+                    "ToNodeID": 11,
                     "Animation": "Necklace",
-                    "BasePoints": 15
+                    "Nickname": "Necklace",
+                    "BasePoints": 10
                 },
                 {
+                    "ID": 22,
+                    "Input": -2,
+                    "UnitCost": 0,
+                    "FlipsLeadAnchor": false,
+                    "ToNodeID": 2,
+                    "Animation": "",
                     "Nickname": "Dragon Shot",
-                    "Input": "",
-                    "UnitCost": 0,
-                    "IsLeadSideValid": true,
-                    "IsAnchorSideValid": true,
-                    "IsDownSpinValid": false,
-                    "IsUpSpinValid": false,
-                    "IsWallPlaneValid": false,
-                    "IsDarkPlaneValid": false,
-                    "IsCoilingNeeded": false,
-                    "IsStalledNeeded": false,
-                    "FlipsLeadAnchor": false,
-                    "FlipsDownUp": false,
-                    "FlipsWallDark": false,
-                    "SetsCoiling": false,
-                    "NodeSequence": [
-                        {
-                            "NodeId": "Cast",
-                            "UnitCost": 0
-                        }
-                    ],
-                    "Animation": "",
                     "BasePoints": 10
                 }
             ]
         },
         {
-            "NodeId": "Necklace",
-            "DoesDecay": false,
+            "ID": 11,
             "Connections": [
                 {
-                    "Nickname": "Wrap",
-                    "Input": "(Nothing)",
+                    "ID": 6,
+                    "Input": 0,
                     "UnitCost": 0,
-                    "IsLeadSideValid": true,
-                    "IsAnchorSideValid": true,
-                    "IsDownSpinValid": true,
-                    "IsUpSpinValid": true,
-                    "IsWallPlaneValid": true,
-                    "IsDarkPlaneValid": true,
-                    "IsCoilingNeeded": false,
-                    "IsStalledNeeded": false,
                     "FlipsLeadAnchor": false,
-                    "FlipsDownUp": false,
-                    "FlipsWallDark": false,
-                    "SetsCoiling": false,
-                    "NodeSequence": [
-                        {
-                            "NodeId": "Spin",
-                            "UnitCost": 0
-                        }
-                    ],
+                    "ToNodeID": 1,
                     "Animation": "Spin",
+                    "Nickname": "Wrap",
                     "BasePoints": 0
                 },
                 {
-                    "Nickname": "Cast",
-                    "Input": "Cast",
-                    "UnitCost": 1,
-                    "IsLeadSideValid": true,
-                    "IsAnchorSideValid": true,
-                    "IsDownSpinValid": false,
-                    "IsUpSpinValid": false,
-                    "IsWallPlaneValid": false,
-                    "IsDarkPlaneValid": false,
-                    "IsCoilingNeeded": false,
-                    "IsStalledNeeded": false,
+                    "ID": 2,
+                    "Input": 1,
+                    "UnitCost": 0,
                     "FlipsLeadAnchor": true,
-                    "FlipsDownUp": false,
-                    "FlipsWallDark": false,
-                    "SetsCoiling": false,
-                    "NodeSequence": [
-                        {
-                            "NodeId": "Cast",
-                            "UnitCost": 1
-                        }
-                    ],
+                    "ToNodeID": 2,
                     "Animation": "Cast",
-                    "BasePoints": 5
-                },
-                {
-                    "Nickname": "Elbow Shot",
-                    "Input": "Twine Back",
-                    "UnitCost": 1,
-                    "IsLeadSideValid": true,
-                    "IsAnchorSideValid": true,
-                    "IsDownSpinValid": false,
-                    "IsUpSpinValid": false,
-                    "IsWallPlaneValid": false,
-                    "IsDarkPlaneValid": false,
-                    "IsCoilingNeeded": false,
-                    "IsStalledNeeded": false,
-                    "FlipsLeadAnchor": true,
-                    "FlipsDownUp": false,
-                    "FlipsWallDark": false,
-                    "SetsCoiling": false,
-                    "NodeSequence": [
-                        {
-                            "NodeId": "Cast",
-                            "UnitCost": 1
-                        }
-                    ],
-                    "Animation": "Elbow",
-                    "BasePoints": 5
-                },
-                {
-                    "Nickname": "Knee Shot",
-                    "Input": "",
-                    "UnitCost": 1,
-                    "IsLeadSideValid": true,
-                    "IsAnchorSideValid": true,
-                    "IsDownSpinValid": true,
-                    "IsUpSpinValid": true,
-                    "IsWallPlaneValid": true,
-                    "IsDarkPlaneValid": true,
-                    "IsCoilingNeeded": false,
-                    "IsStalledNeeded": false,
-                    "FlipsLeadAnchor": false,
-                    "FlipsDownUp": false,
-                    "FlipsWallDark": false,
-                    "SetsCoiling": false,
-                    "NodeSequence": [
-                        {
-                            "NodeId": "Cast",
-                            "UnitCost": 1
-                        }
-                    ],
-                    "Animation": "Knee",
-                    "BasePoints": 5
-                },
-                {
-                    "Nickname": "Necklace",
-                    "Input": "Twine Up",
-                    "UnitCost": 1,
-                    "IsLeadSideValid": true,
-                    "IsAnchorSideValid": true,
-                    "IsDownSpinValid": false,
-                    "IsUpSpinValid": false,
-                    "IsWallPlaneValid": false,
-                    "IsDarkPlaneValid": false,
-                    "IsCoilingNeeded": false,
-                    "IsStalledNeeded": false,
-                    "FlipsLeadAnchor": false,
-                    "FlipsDownUp": false,
-                    "FlipsWallDark": false,
-                    "SetsCoiling": false,
-                    "NodeSequence": [
-                        {
-                            "NodeId": "Necklace",
-                            "UnitCost": 1
-                        }
-                    ],
-                    "Animation": "Necklace",
-                    "BasePoints": 15
-                },
-                {
-                    "Nickname": "Neck Shot",
-                    "Input": "",
-                    "UnitCost": 0,
-                    "IsLeadSideValid": true,
-                    "IsAnchorSideValid": true,
-                    "IsDownSpinValid": true,
-                    "IsUpSpinValid": true,
-                    "IsWallPlaneValid": true,
-                    "IsDarkPlaneValid": true,
-                    "IsCoilingNeeded": false,
-                    "IsStalledNeeded": false,
-                    "FlipsLeadAnchor": false,
-                    "FlipsDownUp": false,
-                    "FlipsWallDark": false,
-                    "SetsCoiling": false,
-                    "NodeSequence": [
-                        {
-                            "NodeId": "Cast",
-                            "UnitCost": 0
-                        }
-                    ],
-                    "Animation": "",
-                    "BasePoints": 10
-                }
-            ]
-        },
-        {
-            "NodeId": "D Necklace",
-            "DoesDecay": false,
-            "Connections": [
-                {
-                    "Nickname": "Wrap",
-                    "Input": "(Nothing)",
-                    "UnitCost": 0,
-                    "IsLeadSideValid": true,
-                    "IsAnchorSideValid": true,
-                    "IsDownSpinValid": false,
-                    "IsUpSpinValid": false,
-                    "IsWallPlaneValid": false,
-                    "IsDarkPlaneValid": false,
-                    "IsCoilingNeeded": false,
-                    "IsStalledNeeded": false,
-                    "FlipsLeadAnchor": false,
-                    "FlipsDownUp": false,
-                    "FlipsWallDark": false,
-                    "SetsCoiling": false,
-                    "NodeSequence": [
-                        {
-                            "NodeId": "Spin",
-                            "UnitCost": 0
-                        }
-                    ],
-                    "Animation": "Spin",
-                    "BasePoints": 0
-                },
-                {
                     "Nickname": "Cast",
-                    "Input": "Cast",
-                    "UnitCost": 1,
-                    "IsLeadSideValid": true,
-                    "IsAnchorSideValid": true,
-                    "IsDownSpinValid": false,
-                    "IsUpSpinValid": false,
-                    "IsWallPlaneValid": false,
-                    "IsDarkPlaneValid": false,
-                    "IsCoilingNeeded": false,
-                    "IsStalledNeeded": false,
-                    "FlipsLeadAnchor": true,
-                    "FlipsDownUp": false,
-                    "FlipsWallDark": false,
-                    "SetsCoiling": false,
-                    "NodeSequence": [
-                        {
-                            "NodeId": "Cast",
-                            "UnitCost": 1
-                        }
-                    ],
-                    "Animation": "Cast",
-                    "BasePoints": 5
+                    "BasePoints": 0
                 },
                 {
-                    "Nickname": "Elbow Shot",
-                    "Input": "Twine Back",
+                    "ID": 20,
+                    "Input": 14,
                     "UnitCost": 1,
-                    "IsLeadSideValid": true,
-                    "IsAnchorSideValid": true,
-                    "IsDownSpinValid": false,
-                    "IsUpSpinValid": false,
-                    "IsWallPlaneValid": false,
-                    "IsDarkPlaneValid": false,
-                    "IsCoilingNeeded": false,
-                    "IsStalledNeeded": false,
                     "FlipsLeadAnchor": true,
-                    "FlipsDownUp": false,
-                    "FlipsWallDark": false,
-                    "SetsCoiling": false,
-                    "NodeSequence": [
-                        {
-                            "NodeId": "Cast",
-                            "UnitCost": 1
-                        }
-                    ],
+                    "ToNodeID": 2,
                     "Animation": "Elbow",
+                    "Nickname": "Elbow Shot",
                     "BasePoints": 5
                 },
                 {
-                    "Nickname": "Knee Shot",
-                    "Input": "",
+                    "ID": 21,
+                    "Input": -2,
                     "UnitCost": 1,
-                    "IsLeadSideValid": true,
-                    "IsAnchorSideValid": true,
-                    "IsDownSpinValid": true,
-                    "IsUpSpinValid": true,
-                    "IsWallPlaneValid": true,
-                    "IsDarkPlaneValid": true,
-                    "IsCoilingNeeded": false,
-                    "IsStalledNeeded": false,
                     "FlipsLeadAnchor": false,
-                    "FlipsDownUp": false,
-                    "FlipsWallDark": false,
-                    "SetsCoiling": false,
-                    "NodeSequence": [
-                        {
-                            "NodeId": "Cast",
-                            "UnitCost": 1
-                        }
-                    ],
+                    "ToNodeID": 2,
                     "Animation": "Knee",
+                    "Nickname": "Knee Shot",
                     "BasePoints": 5
                 },
                 {
-                    "Nickname": "Necklace",
-                    "Input": "Twine Up",
+                    "ID": 11,
+                    "Input": 11,
                     "UnitCost": 1,
-                    "IsLeadSideValid": true,
-                    "IsAnchorSideValid": true,
-                    "IsDownSpinValid": false,
-                    "IsUpSpinValid": false,
-                    "IsWallPlaneValid": false,
-                    "IsDarkPlaneValid": false,
-                    "IsCoilingNeeded": false,
-                    "IsStalledNeeded": false,
                     "FlipsLeadAnchor": false,
-                    "FlipsDownUp": false,
-                    "FlipsWallDark": false,
-                    "SetsCoiling": false,
-                    "NodeSequence": [
-                        {
-                            "NodeId": "Necklace",
-                            "UnitCost": 1
-                        }
-                    ],
+                    "ToNodeID": 11,
                     "Animation": "Necklace",
-                    "BasePoints": 15
+                    "Nickname": "Necklace",
+                    "BasePoints": 10
                 },
                 {
-                    "Nickname": "Neck Shot",
-                    "Input": "",
+                    "ID": 23,
+                    "Input": -2,
                     "UnitCost": 0,
-                    "IsLeadSideValid": true,
-                    "IsAnchorSideValid": true,
-                    "IsDownSpinValid": false,
-                    "IsUpSpinValid": false,
-                    "IsWallPlaneValid": false,
-                    "IsDarkPlaneValid": false,
-                    "IsCoilingNeeded": false,
-                    "IsStalledNeeded": false,
                     "FlipsLeadAnchor": false,
-                    "FlipsDownUp": false,
-                    "FlipsWallDark": false,
-                    "SetsCoiling": false,
-                    "NodeSequence": [
-                        {
-                            "NodeId": "Cast",
-                            "UnitCost": 0
-                        }
-                    ],
+                    "ToNodeID": 2,
                     "Animation": "",
+                    "Nickname": "Neck Shot",
                     "BasePoints": 10
                 }
             ]
         },
         {
-            "NodeId": "Scorpion",
-            "DoesDecay": false,
+            "ID": 21,
             "Connections": [
                 {
-                    "Nickname": "Wrap",
-                    "Input": "(Nothing)",
+                    "ID": 6,
+                    "Input": 0,
                     "UnitCost": 0,
-                    "IsLeadSideValid": true,
-                    "IsAnchorSideValid": true,
-                    "IsDownSpinValid": true,
-                    "IsUpSpinValid": true,
-                    "IsWallPlaneValid": true,
-                    "IsDarkPlaneValid": true,
-                    "IsCoilingNeeded": false,
-                    "IsStalledNeeded": false,
-                    "FlipsLeadAnchor": true,
-                    "FlipsDownUp": false,
-                    "FlipsWallDark": false,
-                    "SetsCoiling": false,
-                    "NodeSequence": [
-                        {
-                            "NodeId": "Spin",
-                            "UnitCost": 0
-                        }
-                    ],
+                    "FlipsLeadAnchor": false,
+                    "ToNodeID": 1,
                     "Animation": "Spin",
-                    "BasePoints": 0
-                },
-                {
-                    "Nickname": "",
-                    "Input": "",
-                    "UnitCost": 0,
-                    "IsLeadSideValid": false,
-                    "IsAnchorSideValid": false,
-                    "IsDownSpinValid": false,
-                    "IsUpSpinValid": false,
-                    "IsWallPlaneValid": false,
-                    "IsDarkPlaneValid": false,
-                    "IsCoilingNeeded": false,
-                    "IsStalledNeeded": false,
-                    "FlipsLeadAnchor": false,
-                    "FlipsDownUp": false,
-                    "FlipsWallDark": false,
-                    "SetsCoiling": false,
-                    "NodeSequence": [],
-                    "Animation": "",
-                    "BasePoints": 0
-                }
-            ]
-        },
-        {
-            "NodeId": "Belt",
-            "DoesDecay": false,
-            "Connections": [
-                {
                     "Nickname": "Wrap",
-                    "Input": "(Nothing)",
+                    "BasePoints": 0
+                },
+                {
+                    "ID": 2,
+                    "Input": 1,
                     "UnitCost": 0,
-                    "IsLeadSideValid": true,
-                    "IsAnchorSideValid": true,
-                    "IsDownSpinValid": true,
-                    "IsUpSpinValid": true,
-                    "IsWallPlaneValid": true,
-                    "IsDarkPlaneValid": true,
-                    "IsCoilingNeeded": false,
-                    "IsStalledNeeded": false,
                     "FlipsLeadAnchor": true,
-                    "FlipsDownUp": false,
-                    "FlipsWallDark": false,
-                    "SetsCoiling": false,
-                    "NodeSequence": [
-                        {
-                            "NodeId": "Spin",
-                            "UnitCost": 0
-                        }
-                    ],
+                    "ToNodeID": 2,
+                    "Animation": "Cast",
+                    "Nickname": "Cast",
+                    "BasePoints": 0
+                },
+                {
+                    "ID": 20,
+                    "Input": 14,
+                    "UnitCost": 1,
+                    "FlipsLeadAnchor": true,
+                    "ToNodeID": 2,
+                    "Animation": "Elbow",
+                    "Nickname": "Elbow Shot",
+                    "BasePoints": 5
+                },
+                {
+                    "ID": 21,
+                    "Input": -2,
+                    "UnitCost": 1,
+                    "FlipsLeadAnchor": false,
+                    "ToNodeID": 2,
+                    "Animation": "Knee",
+                    "Nickname": "Knee Shot",
+                    "BasePoints": 5
+                },
+                {
+                    "ID": 11,
+                    "Input": 11,
+                    "UnitCost": 1,
+                    "FlipsLeadAnchor": false,
+                    "ToNodeID": 11,
+                    "Animation": "Necklace",
+                    "Nickname": "Necklace",
+                    "BasePoints": 10
+                },
+                {
+                    "ID": 23,
+                    "Input": -2,
+                    "UnitCost": 0,
+                    "FlipsLeadAnchor": false,
+                    "ToNodeID": 2,
+                    "Animation": "",
+                    "Nickname": "Neck Shot",
+                    "BasePoints": 10
+                }
+            ]
+        },
+        {
+            "ID": 12,
+            "Connections": [
+                {
+                    "ID": 6,
+                    "Input": 0,
+                    "UnitCost": 0,
+                    "FlipsLeadAnchor": false,
+                    "ToNodeID": 1,
                     "Animation": "Spin",
-                    "BasePoints": 0
-                },
-                {
-                    "Nickname": "",
-                    "Input": "",
-                    "UnitCost": 0,
-                    "IsLeadSideValid": false,
-                    "IsAnchorSideValid": false,
-                    "IsDownSpinValid": false,
-                    "IsUpSpinValid": false,
-                    "IsWallPlaneValid": false,
-                    "IsDarkPlaneValid": false,
-                    "IsCoilingNeeded": false,
-                    "IsStalledNeeded": false,
-                    "FlipsLeadAnchor": false,
-                    "FlipsDownUp": false,
-                    "FlipsWallDark": false,
-                    "SetsCoiling": false,
-                    "NodeSequence": [],
-                    "Animation": "",
+                    "Nickname": "Wrap",
                     "BasePoints": 0
                 }
             ]
         },
         {
-            "NodeId": "Manacle",
-            "DoesDecay": false,
+            "ID": 13,
             "Connections": [
                 {
-                    "Nickname": "",
-                    "Input": "",
+                    "ID": 6,
+                    "Input": 0,
                     "UnitCost": 0,
-                    "IsLeadSideValid": true,
-                    "IsAnchorSideValid": true,
-                    "IsDownSpinValid": false,
-                    "IsUpSpinValid": false,
-                    "IsWallPlaneValid": false,
-                    "IsDarkPlaneValid": false,
-                    "IsCoilingNeeded": false,
-                    "IsStalledNeeded": false,
-                    "FlipsLeadAnchor": true,
-                    "FlipsDownUp": false,
-                    "FlipsWallDark": false,
-                    "SetsCoiling": false,
-                    "NodeSequence": [],
-                    "Animation": "",
-                    "BasePoints": 0
-                },
-                {
-                    "Nickname": "",
-                    "Input": "",
-                    "UnitCost": 0,
-                    "IsLeadSideValid": false,
-                    "IsAnchorSideValid": false,
-                    "IsDownSpinValid": false,
-                    "IsUpSpinValid": false,
-                    "IsWallPlaneValid": false,
-                    "IsDarkPlaneValid": false,
-                    "IsCoilingNeeded": false,
-                    "IsStalledNeeded": false,
                     "FlipsLeadAnchor": false,
-                    "FlipsDownUp": false,
-                    "FlipsWallDark": false,
-                    "SetsCoiling": false,
-                    "NodeSequence": [],
-                    "Animation": "",
+                    "ToNodeID": 1,
+                    "Animation": "Spin",
+                    "Nickname": "Wrap",
                     "BasePoints": 0
                 }
             ]
         },
         {
-            "NodeId": "Overlord",
-            "DoesDecay": false,
-            "Connections": [
-                {
-                    "Nickname": "",
-                    "Input": "",
-                    "UnitCost": 0,
-                    "IsLeadSideValid": true,
-                    "IsAnchorSideValid": true,
-                    "IsDownSpinValid": false,
-                    "IsUpSpinValid": false,
-                    "IsWallPlaneValid": false,
-                    "IsDarkPlaneValid": false,
-                    "IsCoilingNeeded": false,
-                    "IsStalledNeeded": false,
-                    "FlipsLeadAnchor": true,
-                    "FlipsDownUp": false,
-                    "FlipsWallDark": false,
-                    "SetsCoiling": false,
-                    "NodeSequence": [],
-                    "Animation": "",
-                    "BasePoints": 0
-                },
-                {
-                    "Nickname": "",
-                    "Input": "",
-                    "UnitCost": 0,
-                    "IsLeadSideValid": false,
-                    "IsAnchorSideValid": false,
-                    "IsDownSpinValid": false,
-                    "IsUpSpinValid": false,
-                    "IsWallPlaneValid": false,
-                    "IsDarkPlaneValid": false,
-                    "IsCoilingNeeded": false,
-                    "IsStalledNeeded": false,
-                    "FlipsLeadAnchor": false,
-                    "FlipsDownUp": false,
-                    "FlipsWallDark": false,
-                    "SetsCoiling": false,
-                    "NodeSequence": [],
-                    "Animation": "",
-                    "BasePoints": 0
-                }
-            ]
+            "ID": 14,
+            "Connections": []
         },
         {
-            "NodeId": "Stuck",
-            "DoesDecay": false,
+            "ID": 15,
+            "Connections": []
+        },
+        {
+            "ID": 4,
             "Connections": [
                 {
-                    "Nickname": "Unstuck",
-                    "Input": "Unstuck",
+                    "ID": 5,
+                    "Input": 2,
                     "UnitCost": 0,
-                    "IsLeadSideValid": true,
-                    "IsAnchorSideValid": true,
-                    "IsDownSpinValid": false,
-                    "IsUpSpinValid": false,
-                    "IsWallPlaneValid": false,
-                    "IsDarkPlaneValid": false,
-                    "IsCoilingNeeded": false,
-                    "IsStalledNeeded": false,
                     "FlipsLeadAnchor": false,
-                    "FlipsDownUp": false,
-                    "FlipsWallDark": false,
-                    "SetsCoiling": false,
-                    "NodeSequence": [],
+                    "ToNodeID": -1,
                     "Animation": "Unstuck",
+                    "Nickname": "Unstuck",
                     "BasePoints": 0
                 },
                 {
-                    "Nickname": "Throw",
-                    "Input": "Cast",
+                    "ID": 4,
+                    "Input": 1,
                     "UnitCost": 0,
-                    "IsLeadSideValid": true,
-                    "IsAnchorSideValid": true,
-                    "IsDownSpinValid": false,
-                    "IsUpSpinValid": false,
-                    "IsWallPlaneValid": false,
-                    "IsDarkPlaneValid": false,
-                    "IsCoilingNeeded": false,
-                    "IsStalledNeeded": false,
                     "FlipsLeadAnchor": false,
-                    "FlipsDownUp": false,
-                    "FlipsWallDark": false,
-                    "SetsCoiling": false,
-                    "NodeSequence": [
-                        {
-                            "NodeId": "Cast",
-                            "UnitCost": 0
-                        }
-                    ],
+                    "ToNodeID": 2,
                     "Animation": "Throw",
+                    "Nickname": "Throw",
                     "BasePoints": 0
                 }
             ]

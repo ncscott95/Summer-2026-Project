@@ -8,10 +8,7 @@ using UnityEngine;
 
 public class BindingImporter : EditorWindow
 {
-    // original Graph sheet
-    // private string _sheetUrl = "https://docs.google.com/spreadsheets/d/1fxdsfb5c-fsNA_464f_SQK5uAzztmi_CekzrW8lMcHQ/edit?gid=620223261#gid=620223261";
-    // simplified Graph sheet
-    private string _sheetUrl = "https://docs.google.com/spreadsheets/d/1fxdsfb5c-fsNA_464f_SQK5uAzztmi_CekzrW8lMcHQ/edit?gid=90379414#gid=90379414";
+    private string _sheetUrl = "https://docs.google.com/spreadsheets/d/1fxdsfb5c-fsNA_464f_SQK5uAzztmi_CekzrW8lMcHQ/edit?gid=879119331#gid=879119331";
 
     private string _outputPath = "Assets/Resources/BindingGraph.json";
 
@@ -99,8 +96,7 @@ public class BindingImporter : EditorWindow
                 {
                     currentNode = new BindingGraphNode
                     {
-                        NodeId = nodeName,
-                        DoesDecay = ParseBool(columns[2]),
+                        ID = BindingGraphData.ParseNodeID(nodeName),
                         Connections = new List<BindingGraphConnection>()
                     };
 
@@ -133,39 +129,20 @@ public class BindingImporter : EditorWindow
 
     private void AddConnectionIfValid(BindingGraphNode node, string[] columns)
     {
+        ConnectionID connectionID = BindingGraphData.ParseConnectionID(columns[2].Trim());
+        if (connectionID == ConnectionID.Empty) return;
+
         BindingGraphConnection currentConnection = new BindingGraphConnection
         {
-            Nickname = columns[3].Trim(),
-            Input = columns[4].Trim(),
+            ID = BindingGraphData.ParseConnectionID(columns[2].Trim()),
+            Input = BindingGraphData.ParseInputType(columns[4].Trim()),
             UnitCost = int.TryParse(columns[5], out int totalCost) ? totalCost : 0,
-            IsLeadSideValid = ParseBool(columns[6]),
-            IsAnchorSideValid = ParseBool(columns[7]),
-            IsDownSpinValid = ParseBool(columns[8]),
-            IsUpSpinValid = ParseBool(columns[9]),
-            IsWallPlaneValid = ParseBool(columns[10]),
-            IsDarkPlaneValid = ParseBool(columns[11]),
-            IsCoilingNeeded = ParseBool(columns[12]),
-            IsStalledNeeded = ParseBool(columns[13]),
-            FlipsLeadAnchor = ParseBool(columns[14]),
-            FlipsDownUp = ParseBool(columns[15]),
-            FlipsWallDark = ParseBool(columns[16]),
-            SetsCoiling = ParseBool(columns[17]),
-            NodeSequence = new List<BindingStackElement>(),
-            Animation = columns[22].Trim(),
-            BasePoints = int.TryParse(columns[23], out int basePoints) ? basePoints : 0,
+            FlipsLeadAnchor = ParseBool(columns[6]),
+            ToNodeID = BindingGraphData.ParseNodeID(columns[7].Trim()),
+            Animation = columns[9].Trim(),
+            Nickname = columns[10].Trim(),
+            BasePoints = int.TryParse(columns[11], out int basePoints) ? basePoints : 0,
         };
-
-        currentConnection.NodeSequence = new List<BindingStackElement>();
-        for (int i = 18; i <= 21; i += 2)
-        {
-            if (columns.Length > i + 1 && !string.IsNullOrEmpty(columns[i].Trim()))
-            {
-                string nodeId = columns[i].Trim();
-                int unitCost = int.TryParse(columns[i + 1].Trim(), out int nodeCost) ? nodeCost : 0;
-
-                currentConnection.NodeSequence.Add(new BindingStackElement(nodeId, unitCost));
-            }
-        }
 
         node.Connections.Add(currentConnection);
     }

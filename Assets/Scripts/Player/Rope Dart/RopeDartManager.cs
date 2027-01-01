@@ -15,8 +15,8 @@ public class RopeDartManager : Singleton<RopeDartManager>
     public void Reset()
     {
         BindingStack.Instance.ClearBindings();
-        BindingStack.Instance.TryPushBinding("Idle");
-        BindingStack.Instance.TryPushBinding("(Start)");
+        BindingStack.Instance.TryPushBinding(InputType.Empty);
+        BindingStack.Instance.TryPushBinding(InputType.Start);
     }
 
     public void FlipLeadAnchor()

@@ -46,14 +46,14 @@ public class RopeDartStatusUI : Singleton<RopeDartStatusUI>
             {
                 if (segmentIndex >= _bindingImages.Count) break;
 
-                _bindingImages[segmentIndex].sprite = _capsuleData.GetSprite(binding.NodeId, segmentIndex);
+                _bindingImages[segmentIndex].sprite = _capsuleData.GetSprite(binding.ID, segmentIndex);
                 segmentIndex++;
             }
         }
 
         for (int i = segmentIndex; i < _bindingImages.Count; i++)
         {
-            _bindingImages[i].sprite = _capsuleData.GetSprite("Empty", i);
+            _bindingImages[i].sprite = _capsuleData.GetSprite(BindingID.Idle, i);
         }
 
         // subtract 1 from binding stack indices because binding stack always starts with idle at index 0

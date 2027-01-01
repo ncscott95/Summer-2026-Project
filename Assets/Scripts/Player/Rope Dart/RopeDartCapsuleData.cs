@@ -7,13 +7,13 @@ public class RopeDartCapsuleData : ScriptableObject
     [System.Serializable]
     public class BindingImagesList
     {
-        public string BindingID;
+        public BindingID BindingEnum;
         public Sprite[] CapsuleSprites = new Sprite[3];
     }
 
     public List<BindingImagesList> BindingCapsuleImages;
 
-    public Sprite GetSprite(string bindingID, int index)
+    public Sprite GetSprite(BindingID bindingID, int index)
     {
         if (index < 0 || index >= 3)
         {
@@ -21,11 +21,11 @@ public class RopeDartCapsuleData : ScriptableObject
             return null;
         }
 
-        BindingImagesList bindingImages = BindingCapsuleImages.Find(b => b.BindingID == bindingID);
+        BindingImagesList bindingImages = BindingCapsuleImages.Find(b => b.BindingEnum == bindingID);
         if (bindingImages == null)
         {
             Debug.LogWarning($"No binding images found for CapsuleID: {bindingID}");
-            return BindingCapsuleImages.Find(b => b.BindingID == "Empty")?.CapsuleSprites[index];
+            return BindingCapsuleImages.Find(b => b.BindingEnum == BindingID.Idle)?.CapsuleSprites[index];
         }
 
         return bindingImages.CapsuleSprites[index];
