@@ -9,8 +9,13 @@ public class GameManager : Singleton<GameManager>
     public override void Awake()
     {
         base.Awake();
-        DontDestroyOnLoad(gameObject);
+
         SaveData = new SaveData();
+    }
+
+    void Start()
+    {
+        SceneLoader.Instance.LoadScene(SceneIndex.Title);
     }
 
     public void StartGameplayLevel(LevelData levelData)

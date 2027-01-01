@@ -6,14 +6,17 @@ EditorBuildSettings:
   serializedVersion: 2
   m_Scenes:
   - enabled: 1
-    path: Assets/Scenes/Demos/Title.unity
-    guid: ddb81ad29ec89124abb6abcfc60bf546
+    path: Assets/Scenes/Final/0-Persistent.unity
+    guid: 7dc129f7077655c409ec4e476d6a02c0
   - enabled: 1
-    path: Assets/Scenes/Demos/LevelSelect.unity
-    guid: 4a74083234a166c40b59add53db64262
+    path: Assets/Scenes/Final/1-Title.unity
+    guid: 265eaa2da53ffc34b9eb9c2c66224352
   - enabled: 1
-    path: Assets/Scenes/Demos/LevelTest.unity
-    guid: c3668c754050f624a80898a9f4251d2b
+    path: Assets/Scenes/Final/2-LevelSelect.unity
+    guid: 68a1589a3ea9da143a29f9bc4c04613e
+  - enabled: 1
+    path: Assets/Scenes/Final/3-Gameplay.unity
+    guid: fcaa35620500db64daa13c72555316c4
   m_configObjects:
     com.unity.input.settings.actions: {fileID: -944628639613478452, guid: 2bcd2660ca9b64942af0de543d8d7100, type: 3}
   m_UseUCBPForAssetBundles: 0

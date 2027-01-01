@@ -12,20 +12,21 @@ public class SceneLoader : Singleton<SceneLoader>
     // TODO: temporarily values while animation is not implemented
     private const float transitionDuration = 0.1f;
     private const float loadBufferDuration = 0.1f;
-    private static int totalScenes;
+    private static int _totalScenes;
+    private SceneIndex _currentSceneIndex = SceneIndex.Persistent;
 
     public override void Awake()
     {
         base.Awake();
 
-        totalScenes = SceneManager.sceneCountInBuildSettings;
+        _totalScenes = SceneManager.sceneCountInBuildSettings;
     }
 
     public Coroutine LoadScene(SceneIndex sceneIndex)
     {
-        if ((int)sceneIndex < 0 || (int)sceneIndex >= totalScenes)
+        if ((int)sceneIndex < 0 || (int)sceneIndex >= _totalScenes)
         {
-            Debug.LogWarning($"Scene index {sceneIndex} is out of bounds. Total scenes: {totalScenes}");
+            Debug.LogWarning($"Scene index {sceneIndex} is out of bounds. Total scenes: {_totalScenes}");
             return null;
         }
 
@@ -38,7 +39,25 @@ public class SceneLoader : Singleton<SceneLoader>
         yield return new WaitForSeconds(transitionDuration);
 
         yield return new WaitForSeconds(loadBufferDuration);
-        SceneManager.LoadSceneAsync((int)sceneIndex);
+        
+        if (_currentSceneIndex != SceneIndex.Persistent)
+        {
+            SceneManager.UnloadSceneAsync((int)_currentSceneIndex);
+        }
+    
+        AsyncOperation asyncLoad = SceneManager.LoadSceneAsync((int)sceneIndex, LoadSceneMode.Additive);
+        while (!asyncLoad.isDone)
+        {
+            yield return null;
+        }
+
+        Scene loadedScene = SceneManager.GetSceneByBuildIndex((int)sceneIndex);
+        if (loadedScene.IsValid())
+        {
+            _currentSceneIndex = sceneIndex;
+            SceneManager.SetActiveScene(loadedScene);
+        }
+
         yield return new WaitForSeconds(loadBufferDuration);
 
         // transitionAnimator.SetTrigger("End");
@@ -54,7 +73,8 @@ public class SceneLoader : Singleton<SceneLoader>
 // every scene in the build must be added here
 public enum SceneIndex
 {
-    Title = 0,
-    LevelSelect = 1,
-    Gameplay = 2,
+    Persistent = 0,
+    Title = 1,
+    LevelSelect = 2,
+    Gameplay = 3,
 }
