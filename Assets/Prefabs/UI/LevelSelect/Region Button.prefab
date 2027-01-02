@@ -8,6 +8,22 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 0}
     m_Modifications:
+    - target: {fileID: 591396403359758305, guid: b2b672cd92e25f34790658f2c0dd763f, type: 3}
+      propertyPath: m_AnchorMax.x
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 591396403359758305, guid: b2b672cd92e25f34790658f2c0dd763f, type: 3}
+      propertyPath: m_AnchorMin.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 591396403359758305, guid: b2b672cd92e25f34790658f2c0dd763f, type: 3}
+      propertyPath: m_SizeDelta.x
+      value: -40
+      objectReference: {fileID: 0}
+    - target: {fileID: 591396403359758305, guid: b2b672cd92e25f34790658f2c0dd763f, type: 3}
+      propertyPath: m_AnchoredPosition.x
+      value: 0
+      objectReference: {fileID: 0}
     - target: {fileID: 3798051537478262451, guid: b2b672cd92e25f34790658f2c0dd763f, type: 3}
       propertyPath: m_Pivot.x
       value: 0.5
@@ -101,6 +117,17 @@ PrefabInstance:
       insertIndex: -1
       addedObject: {fileID: 8102335203317425535}
   m_SourcePrefab: {fileID: 100100000, guid: b2b672cd92e25f34790658f2c0dd763f, type: 3}
+--- !u!114 &1064446133570798296 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 1982670670977574516, guid: b2b672cd92e25f34790658f2c0dd763f, type: 3}
+  m_PrefabInstance: {fileID: 1533036306826962092}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 5663e0755a1a13742a1574f5de8f5a85, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::SwapTextColorElement
 --- !u!114 &3630800739002591579 stripped
 MonoBehaviour:
   m_CorrespondingSourceObject: {fileID: 2820733786567413239, guid: b2b672cd92e25f34790658f2c0dd763f, type: 3}
@@ -112,17 +139,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: ab5c5221709dbae43899500a965a098c, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::SwapImageColorElement
---- !u!114 &4700546815432341782 stripped
-MonoBehaviour:
-  m_CorrespondingSourceObject: {fileID: 6088235622160571834, guid: b2b672cd92e25f34790658f2c0dd763f, type: 3}
-  m_PrefabInstance: {fileID: 1533036306826962092}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 0}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 5663e0755a1a13742a1574f5de8f5a85, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::SwapTextColorElement
 --- !u!114 &6422551072015481835 stripped
 MonoBehaviour:
   m_CorrespondingSourceObject: {fileID: 5505382598353608519, guid: b2b672cd92e25f34790658f2c0dd763f, type: 3}
@@ -182,6 +198,6 @@ MonoBehaviour:
   - {fileID: 3630800739002591579}
   - {fileID: 6422551072015481835}
   - {fileID: 7703353682646912758}
-  - {fileID: 4700546815432341782}
+  - {fileID: 1064446133570798296}
   _startActive: 0
   _region: 0
