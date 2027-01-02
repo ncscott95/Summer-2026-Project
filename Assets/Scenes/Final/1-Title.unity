@@ -921,6 +921,7 @@ GameObject:
   - component: {fileID: 705352523}
   - component: {fileID: 705352522}
   - component: {fileID: 705352521}
+  - component: {fileID: 705352525}
   m_Layer: 5
   m_Name: UI
   m_TagString: Untagged
@@ -1013,6 +1014,18 @@ RectTransform:
   m_AnchoredPosition: {x: 0, y: 0}
   m_SizeDelta: {x: 0, y: 0}
   m_Pivot: {x: 0, y: 0}
+--- !u!114 &705352525
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 705352520}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 47bb2925b96b7804a86a1b52b42c4f50, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::MainMenuUI
 --- !u!1 &867549677
 GameObject:
   m_ObjectHideFlags: 0
@@ -1440,106 +1453,48 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 7289021310792696199, guid: b2b672cd92e25f34790658f2c0dd763f, type: 3}
+      propertyPath: OnClickEvent.m_PersistentCalls.m_Calls.Array.size
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 7289021310792696199, guid: b2b672cd92e25f34790658f2c0dd763f, type: 3}
+      propertyPath: OnClickEvent.m_PersistentCalls.m_Calls.Array.data[0].m_Mode
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 7289021310792696199, guid: b2b672cd92e25f34790658f2c0dd763f, type: 3}
+      propertyPath: OnClickEvent.m_PersistentCalls.m_Calls.Array.data[0].m_Target
+      value: 
+      objectReference: {fileID: 705352525}
+    - target: {fileID: 7289021310792696199, guid: b2b672cd92e25f34790658f2c0dd763f, type: 3}
+      propertyPath: OnClickEvent.m_PersistentCalls.m_Calls.Array.data[0].m_CallState
+      value: 2
+      objectReference: {fileID: 0}
+    - target: {fileID: 7289021310792696199, guid: b2b672cd92e25f34790658f2c0dd763f, type: 3}
+      propertyPath: OnClickEvent.m_PersistentCalls.m_Calls.Array.data[0].m_MethodName
+      value: OnStartButtonClick
+      objectReference: {fileID: 0}
+    - target: {fileID: 7289021310792696199, guid: b2b672cd92e25f34790658f2c0dd763f, type: 3}
+      propertyPath: OnClickEvent.m_PersistentCalls.m_Calls.Array.data[0].m_TargetAssemblyTypeName
+      value: MainMenuUI, Assembly-CSharp
+      objectReference: {fileID: 0}
+    - target: {fileID: 7289021310792696199, guid: b2b672cd92e25f34790658f2c0dd763f, type: 3}
+      propertyPath: OnClickEvent.m_PersistentCalls.m_Calls.Array.data[0].m_Arguments.m_ObjectArgumentAssemblyTypeName
+      value: UnityEngine.Object, UnityEngine
+      objectReference: {fileID: 0}
     - target: {fileID: 7801613350401297351, guid: b2b672cd92e25f34790658f2c0dd763f, type: 3}
       propertyPath: m_Name
       value: Start Button
       objectReference: {fileID: 0}
-    m_RemovedComponents:
-    - {fileID: 7289021310792696199, guid: b2b672cd92e25f34790658f2c0dd763f, type: 3}
+    m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
-    m_AddedComponents:
-    - targetCorrespondingSourceObject: {fileID: 7801613350401297351, guid: b2b672cd92e25f34790658f2c0dd763f, type: 3}
-      insertIndex: -1
-      addedObject: {fileID: 1009108487}
+    m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: b2b672cd92e25f34790658f2c0dd763f, type: 3}
 --- !u!224 &1009108481 stripped
 RectTransform:
   m_CorrespondingSourceObject: {fileID: 3798051537478262451, guid: b2b672cd92e25f34790658f2c0dd763f, type: 3}
   m_PrefabInstance: {fileID: 1009108480}
   m_PrefabAsset: {fileID: 0}
---- !u!114 &1009108482 stripped
-MonoBehaviour:
-  m_CorrespondingSourceObject: {fileID: 6088235622160571834, guid: b2b672cd92e25f34790658f2c0dd763f, type: 3}
-  m_PrefabInstance: {fileID: 1009108480}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 0}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 5663e0755a1a13742a1574f5de8f5a85, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::SwapTextColorElement
---- !u!114 &1009108483 stripped
-MonoBehaviour:
-  m_CorrespondingSourceObject: {fileID: 9196842170591439450, guid: b2b672cd92e25f34790658f2c0dd763f, type: 3}
-  m_PrefabInstance: {fileID: 1009108480}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 0}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 3268ff2ca321416499490a1f557a4765, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::SwapEnabledElement
---- !u!114 &1009108484 stripped
-MonoBehaviour:
-  m_CorrespondingSourceObject: {fileID: 5505382598353608519, guid: b2b672cd92e25f34790658f2c0dd763f, type: 3}
-  m_PrefabInstance: {fileID: 1009108480}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 0}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: ab5c5221709dbae43899500a965a098c, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::SwapImageColorElement
---- !u!114 &1009108485 stripped
-MonoBehaviour:
-  m_CorrespondingSourceObject: {fileID: 2820733786567413239, guid: b2b672cd92e25f34790658f2c0dd763f, type: 3}
-  m_PrefabInstance: {fileID: 1009108480}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 0}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: ab5c5221709dbae43899500a965a098c, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::SwapImageColorElement
---- !u!1 &1009108486 stripped
-GameObject:
-  m_CorrespondingSourceObject: {fileID: 7801613350401297351, guid: b2b672cd92e25f34790658f2c0dd763f, type: 3}
-  m_PrefabInstance: {fileID: 1009108480}
-  m_PrefabAsset: {fileID: 0}
---- !u!114 &1009108487
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1009108486}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: edb2801a00b227f4297430063876a18b, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::StartGameButton
-  IsInteractable: 1
-  OnClickEvent:
-    m_PersistentCalls:
-      m_Calls:
-      - m_Target: {fileID: 1009108487}
-        m_TargetAssemblyTypeName: StartGameButton, Assembly-CSharp
-        m_MethodName: OnButtonClick
-        m_Mode: 1
-        m_Arguments:
-          m_ObjectArgument: {fileID: 0}
-          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
-          m_IntArgument: 0
-          m_FloatArgument: 0
-          m_StringArgument: 
-          m_BoolArgument: 0
-        m_CallState: 2
-  _swappableElements:
-  - {fileID: 1009108485}
-  - {fileID: 1009108484}
-  - {fileID: 1009108483}
-  - {fileID: 1009108482}
 --- !u!1 &1121639094
 GameObject:
   m_ObjectHideFlags: 0

@@ -1,8 +1,8 @@
 using UnityEngine;
 
-public class MainMenuButton : Button
+public class MainMenuUI : MonoBehaviour
 {
-    public void OnButtonClick()
+    public void OnStartButtonClick()
     {
         SceneLoader.Instance.LoadScene(SceneIndex.LevelSelect);
     }

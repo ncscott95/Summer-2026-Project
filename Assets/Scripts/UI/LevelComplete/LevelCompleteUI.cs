@@ -16,4 +16,14 @@ public class LevelCompleteUI : MonoBehaviour
     {
         _levelCompleteScreen.SetActive(false);
     }
+
+    public void OnMenuButtonClick()
+    {
+        SceneLoader.Instance.LoadScene(SceneIndex.LevelSelect);
+    }
+
+    public void OnReplayButtonClick()
+    {
+        GameManager.Instance.StartGameplayLevel(GameManager.Instance.CurrentLevelData);
+    }
 }
