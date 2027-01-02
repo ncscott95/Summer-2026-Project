@@ -1,18 +1,26 @@
+using System.Collections.Generic;
 using UnityEngine;
 using TMPro;
 
-public class LevelSelectUI : Singleton<LevelSelectUI>
+public class LevelSelectUI : MonoBehaviour
 {
+    [SerializeField] private List<RegionSelectButton> _regionButtons;
+    [SerializeField] private TextMeshProUGUI _regionTitleText;
     [SerializeField] private Transform _levelButtonContainer;
     [SerializeField] private GameObject _levelButtonPrefab;
-    [SerializeField] private TextMeshProUGUI _regionTitleText;
 
     private LevelRegion _currentRegion = LevelRegion.Demo;
 
     void Start()
     {
+        foreach (RegionSelectButton button in _regionButtons)
+        {
+            button.Initialize(this);
+        }
+
         // TODO: eventually, Demo will be used as an empty state and does not show any levels
         _currentRegion = LevelRegion.Demo;
+
         UpdateLevelButtons();
     }
 

@@ -982,9 +982,16 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 7a7c1654e0dfe30418feaf997f740360, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::LevelSelectUI
+  _regionButtons:
+  - {fileID: 7602317856286617768}
+  - {fileID: 8696293023004423825}
+  - {fileID: 4692168513013960933}
+  - {fileID: 6564453689781710252}
+  - {fileID: 2449593868276823806}
+  - {fileID: 4693662192920196377}
+  _regionTitleText: {fileID: 4087658632975540541}
   _levelButtonContainer: {fileID: 4884295636391961367}
   _levelButtonPrefab: {fileID: 644783403901828756, guid: edeb9cf14295a734b92409809455e2f3, type: 3}
-  _regionTitleText: {fileID: 4087658632975540541}
 --- !u!1 &5758316013711539650
 GameObject:
   m_ObjectHideFlags: 0
@@ -1738,6 +1745,17 @@ RectTransform:
   m_CorrespondingSourceObject: {fileID: 2446320626449136159, guid: 127d547cef8a0ef4a9fd1ed2bd54982c, type: 3}
   m_PrefabInstance: {fileID: 639008247453471726}
   m_PrefabAsset: {fileID: 0}
+--- !u!114 &8696293023004423825 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 8102335203317425535, guid: 127d547cef8a0ef4a9fd1ed2bd54982c, type: 3}
+  m_PrefabInstance: {fileID: 639008247453471726}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 183f99923b2d9cd4dbd23049ec7f44fe, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::RegionSelectButton
 --- !u!1001 &1869448217489446359
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -1848,6 +1866,17 @@ RectTransform:
   m_CorrespondingSourceObject: {fileID: 2446320626449136159, guid: 127d547cef8a0ef4a9fd1ed2bd54982c, type: 3}
   m_PrefabInstance: {fileID: 1869448217489446359}
   m_PrefabAsset: {fileID: 0}
+--- !u!114 &7602317856286617768 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 8102335203317425535, guid: 127d547cef8a0ef4a9fd1ed2bd54982c, type: 3}
+  m_PrefabInstance: {fileID: 1869448217489446359}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 183f99923b2d9cd4dbd23049ec7f44fe, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::RegionSelectButton
 --- !u!1001 &3127988714262776019
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -1973,6 +2002,17 @@ RectTransform:
   m_CorrespondingSourceObject: {fileID: 2446320626449136159, guid: 127d547cef8a0ef4a9fd1ed2bd54982c, type: 3}
   m_PrefabInstance: {fileID: 3127988714262776019}
   m_PrefabAsset: {fileID: 0}
+--- !u!114 &6564453689781710252 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 8102335203317425535, guid: 127d547cef8a0ef4a9fd1ed2bd54982c, type: 3}
+  m_PrefabInstance: {fileID: 3127988714262776019}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 183f99923b2d9cd4dbd23049ec7f44fe, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::RegionSelectButton
 --- !u!1001 &3554037286634049638
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -2098,6 +2138,17 @@ RectTransform:
   m_CorrespondingSourceObject: {fileID: 2446320626449136159, guid: 127d547cef8a0ef4a9fd1ed2bd54982c, type: 3}
   m_PrefabInstance: {fileID: 3554037286634049638}
   m_PrefabAsset: {fileID: 0}
+--- !u!114 &4693662192920196377 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 8102335203317425535, guid: 127d547cef8a0ef4a9fd1ed2bd54982c, type: 3}
+  m_PrefabInstance: {fileID: 3554037286634049638}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 183f99923b2d9cd4dbd23049ec7f44fe, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::RegionSelectButton
 --- !u!1001 &3561406773860038042
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -2223,6 +2274,17 @@ RectTransform:
   m_CorrespondingSourceObject: {fileID: 2446320626449136159, guid: 127d547cef8a0ef4a9fd1ed2bd54982c, type: 3}
   m_PrefabInstance: {fileID: 3561406773860038042}
   m_PrefabAsset: {fileID: 0}
+--- !u!114 &4692168513013960933 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 8102335203317425535, guid: 127d547cef8a0ef4a9fd1ed2bd54982c, type: 3}
+  m_PrefabInstance: {fileID: 3561406773860038042}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 183f99923b2d9cd4dbd23049ec7f44fe, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::RegionSelectButton
 --- !u!1001 &5877182487615886209
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -2343,6 +2405,17 @@ PrefabInstance:
       addedObject: {fileID: 7663491694673839824}
     m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: 127d547cef8a0ef4a9fd1ed2bd54982c, type: 3}
+--- !u!114 &2449593868276823806 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 8102335203317425535, guid: 127d547cef8a0ef4a9fd1ed2bd54982c, type: 3}
+  m_PrefabInstance: {fileID: 5877182487615886209}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 183f99923b2d9cd4dbd23049ec7f44fe, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::RegionSelectButton
 --- !u!224 &8105601865238702494 stripped
 RectTransform:
   m_CorrespondingSourceObject: {fileID: 2446320626449136159, guid: 127d547cef8a0ef4a9fd1ed2bd54982c, type: 3}

@@ -52,6 +52,12 @@ public class ScoringSystem : Singleton<ScoringSystem>
         _scoreUI.UpdateUI();
     }
 
+    public void ResetMultiplier()
+    {
+        CurrentMultiplier = 1f;
+        _scoreUI.UpdateUI();
+    }
+
     public void ClearQueue()
     {
         _scoreQueue.Clear();
@@ -59,7 +65,7 @@ public class ScoringSystem : Singleton<ScoringSystem>
         _scoreUI.UpdateUI();
     }
 
-    public void ScoreHit(LevelTargetItem targetItem)
+    public void ScoreTargetHit(LevelTargetItem targetItem)
     {
         float totalScore = targetItem.PointValue;
         foreach (ScoreEntry score in _scoreQueue)

@@ -31,12 +31,15 @@ public class LevelManager : Singleton<LevelManager>
         if (!_ropeDartSystem.CanHitTarget()) return;
 
         _ropeDartSystem.OnTargetHit(targetItem);
-        _scoringSystem.ScoreHit(targetItem);
+        _scoringSystem.ScoreTargetHit(targetItem);
+
         _targetSpawner.OnTargetDestroy(targetItem);
     }
 
     public void OnTargetExpire(LevelTargetItem targetItem)
     {
+        _scoringSystem.ResetMultiplier();
+
         _targetSpawner.OnTargetDestroy(targetItem);
     }
 
