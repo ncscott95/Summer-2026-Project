@@ -6,6 +6,6 @@ public class RegionSelectButton : OptionGroupButton
 
     public void OnButtonClick()
     {
-        LevelSelectManager.Instance.SelectRegion(_region);
+        LevelSelectUI.Instance.SelectRegion(_region);
     }
 }

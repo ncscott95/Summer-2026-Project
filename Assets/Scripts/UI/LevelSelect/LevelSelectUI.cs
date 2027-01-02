@@ -1,7 +1,7 @@
 using UnityEngine;
 using TMPro;
 
-public class LevelSelectManager : Singleton<LevelSelectManager>
+public class LevelSelectUI : Singleton<LevelSelectUI>
 {
     [SerializeField] private Transform _levelButtonContainer;
     [SerializeField] private GameObject _levelButtonPrefab;
