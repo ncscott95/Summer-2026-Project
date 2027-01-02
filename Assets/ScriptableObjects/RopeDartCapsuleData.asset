@@ -13,32 +13,32 @@ MonoBehaviour:
   m_Name: RopeDartCapsuleData
   m_EditorClassIdentifier: Assembly-CSharp::RopeDartCapsuleData
   BindingCapsuleImages:
-  - BindingID: Empty
+  - BindingEnum: 0
     CapsuleSprites:
     - {fileID: -1878267448, guid: cfc8528095205734c997a64060e1e804, type: 3}
     - {fileID: -725262051, guid: cfc8528095205734c997a64060e1e804, type: 3}
     - {fileID: -153152992, guid: cfc8528095205734c997a64060e1e804, type: 3}
-  - BindingID: Dragon
+  - BindingEnum: 10
     CapsuleSprites:
     - {fileID: -3556098246902812804, guid: cfc8528095205734c997a64060e1e804, type: 3}
     - {fileID: 205961631666296447, guid: cfc8528095205734c997a64060e1e804, type: 3}
     - {fileID: -2216988417756167226, guid: cfc8528095205734c997a64060e1e804, type: 3}
-  - BindingID: D Dragon
+  - BindingEnum: 20
     CapsuleSprites:
     - {fileID: 355991127998560730, guid: cfc8528095205734c997a64060e1e804, type: 3}
     - {fileID: -5711650014857339897, guid: cfc8528095205734c997a64060e1e804, type: 3}
     - {fileID: -8158193027978371826, guid: cfc8528095205734c997a64060e1e804, type: 3}
-  - BindingID: Necklace
+  - BindingEnum: 11
     CapsuleSprites:
     - {fileID: 5285120943705731735, guid: cfc8528095205734c997a64060e1e804, type: 3}
     - {fileID: 8970539395134128044, guid: cfc8528095205734c997a64060e1e804, type: 3}
     - {fileID: -7123169613046459361, guid: cfc8528095205734c997a64060e1e804, type: 3}
-  - BindingID: D Necklace
+  - BindingEnum: 21
     CapsuleSprites:
     - {fileID: -3712601671450423997, guid: cfc8528095205734c997a64060e1e804, type: 3}
     - {fileID: -881197983382330105, guid: cfc8528095205734c997a64060e1e804, type: 3}
     - {fileID: 255951066853562115, guid: cfc8528095205734c997a64060e1e804, type: 3}
-  - BindingID: Cast
+  - BindingEnum: 2
     CapsuleSprites:
     - {fileID: -2192443454794199479, guid: cfc8528095205734c997a64060e1e804, type: 3}
     - {fileID: -5134675292072745925, guid: cfc8528095205734c997a64060e1e804, type: 3}
