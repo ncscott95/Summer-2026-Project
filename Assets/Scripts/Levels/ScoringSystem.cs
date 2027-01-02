@@ -42,6 +42,7 @@ public class ScoringSystem : Singleton<ScoringSystem>
         _scoreQueue.Add(new ScoreEntry(entryName, scoreValue));
         if (incrementMultiplier) CurrentMultiplier = Mathf.Min(MaxMultiplier, CurrentMultiplier + MultiplierGainRate);
 
+        _scoreUI.AddQueueEntry(entryName, scoreValue);
         _scoreUI.UpdateUI();
     }
 

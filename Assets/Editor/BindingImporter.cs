@@ -94,11 +94,7 @@ public class BindingImporter : EditorWindow
 
                 if (!string.IsNullOrEmpty(idString) && int.TryParse(idString, out _))
                 {
-                    currentNode = new BindingGraphNode
-                    {
-                        ID = BindingGraphData.ParseNodeID(nodeName),
-                        Connections = new List<BindingGraphConnection>()
-                    };
+                    currentNode = new BindingGraphNode(BindingGraphData.ParseNodeID(nodeName));
 
                     AddConnectionIfValid(currentNode, columns);
                     nodes.Add(currentNode);
@@ -133,17 +129,17 @@ public class BindingImporter : EditorWindow
         if (connectionID == ConnectionID.Empty) return;
 
         BindingGraphConnection currentConnection = new BindingGraphConnection
-        {
-            ID = BindingGraphData.ParseConnectionID(columns[2].Trim()),
-            Input = BindingGraphData.ParseInputType(columns[4].Trim()),
-            UnitCost = int.TryParse(columns[5], out int totalCost) ? totalCost : 0,
-            FlipsLeadAnchor = ParseBool(columns[6]),
-            DefaultsToDark = ParseBool(columns[7]),
-            ToNodeID = BindingGraphData.ParseNodeID(columns[8].Trim()),
-            Animation = columns[10].Trim(),
-            Nickname = columns[11].Trim(),
-            BasePoints = int.TryParse(columns[12], out int basePoints) ? basePoints : 0,
-        };
+        (
+            connectionID,
+            BindingGraphData.ParseInputType(columns[4].Trim()),
+            int.TryParse(columns[5], out int totalCost) ? totalCost : 0,
+            ParseBool(columns[6]),
+            ParseBool(columns[7]),
+            BindingGraphData.ParseNodeID(columns[8].Trim()),
+            columns[10].Trim(),
+            columns[11].Trim(),
+            int.TryParse(columns[12], out int basePoints) ? basePoints : 0
+        );
 
         node.Connections.Add(currentConnection);
     }

@@ -1,5 +1,6 @@
 using System;
 using System.Collections.Generic;
+using UnityEngine;
 
 [Serializable]
 public class BindingGraphData
@@ -81,29 +82,61 @@ public class BindingGraphData
 [Serializable]
 public class BindingGraphNode
 {
-    public BindingID ID;
+    [SerializeField] private BindingID _id;
+    [SerializeField] private List<BindingGraphConnection> _connections = new List<BindingGraphConnection>();
+
+    public BindingID ID => _id;
+    public List<BindingGraphConnection> Connections => _connections;
     public bool IsDark => (int)ID >= 20 && (int)ID < 30;
-    public List<BindingGraphConnection> Connections;
+
+    public BindingGraphNode(BindingID id)
+    {
+        _id = id;
+        _connections = new List<BindingGraphConnection>();
+    }
 }
 
 [Serializable]
 public class BindingGraphConnection
 {
-    public ConnectionID ID;
-    public InputType Input;
+    [SerializeField] private ConnectionID _id;
+    [SerializeField] private InputType _input;
+    [SerializeField] private int _unitCost;
+    [SerializeField] private bool _flipsLeadAnchor;
+    [SerializeField] private bool _defaultsToDark;
+    [SerializeField] private BindingID _toNodeID;
+    [SerializeField] private string _animation;
+    [SerializeField] private string _nickname;
+    [SerializeField] private int _basePoints;
+
+    public ConnectionID ID => _id;
+    public InputType Input => _input;
 
     // Requirements
-    public int UnitCost;
+    public int UnitCost => _unitCost;
 
     // Outcomes
-    public bool FlipsLeadAnchor;
-    public bool DefaultsToDark;
-    public BindingID ToNodeID;
-    public string Animation;
+    public bool FlipsLeadAnchor => _flipsLeadAnchor;
+    public bool DefaultsToDark => _defaultsToDark;
+    public BindingID ToNodeID => _toNodeID;
+    public string Animation => _animation;
 
     // Scoring
-    public string Nickname;
-    public int BasePoints;
+    public string Nickname => _nickname;
+    public int BasePoints => _basePoints;
+
+    public BindingGraphConnection(ConnectionID id, InputType input, int unitCost, bool flipsLeadAnchor, bool defaultsToDark, BindingID toNodeID, string animation, string nickname, int basePoints)
+    {
+        _id = id;
+        _input = input;
+        _unitCost = unitCost;
+        _flipsLeadAnchor = flipsLeadAnchor;
+        _defaultsToDark = defaultsToDark;
+        _toNodeID = toNodeID;
+        _animation = animation;
+        _nickname = nickname;
+        _basePoints = basePoints;
+    }
 }
 
 public enum BindingID

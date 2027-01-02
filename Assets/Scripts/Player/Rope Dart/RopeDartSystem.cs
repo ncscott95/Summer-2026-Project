@@ -49,6 +49,7 @@ public class RopeDartSystem : Singleton<RopeDartSystem>
         if (connection.FlipsLeadAnchor) _currentState.IsLeadSide = !_currentState.IsLeadSide;
         _graphHandler.ResolveStack(connection);
 
+        string nickname = connection.Nickname;
         if ((int)connection.ID >= 20 && (int)connection.ID < 30) // if connection is any type of wrap
         {
             SetPrimedBindingRange(_graphHandler.DetectPrimedBindings());
@@ -56,13 +57,13 @@ public class RopeDartSystem : Singleton<RopeDartSystem>
             if (shouldBeDark) 
             {
                 _animationHandler.SetDarkTrigger();
-                connection.Nickname = "Dark " + connection.Nickname;
+                nickname = "Dark " + nickname;
             }
         }
 
         _ropeDartStatusUI.UpdateStatusUI(_currentState.BindingStack, _currentState.PrimedBindingRange);
 
-        if (connection.BasePoints > 0) _scoringSystem.AddEntry(connection.Nickname, connection.BasePoints, true);
+        if (connection.BasePoints > 0) _scoringSystem.AddEntry(nickname, connection.BasePoints, true);
         else if (connection.ID == ConnectionID.Retrieve) _scoringSystem.ClearQueue();
         else if (connection.ID == ConnectionID.Spin) _scoringSystem.DoMultiplierDecay();
 

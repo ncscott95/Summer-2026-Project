@@ -1,582 +1,582 @@
 {
     "Nodes": [
         {
-            "ID": 0,
-            "Connections": [
+            "_id": 0,
+            "_connections": [
                 {
-                    "ID": 0,
-                    "Input": -1,
-                    "UnitCost": 0,
-                    "FlipsLeadAnchor": false,
-                    "DefaultsToDark": false,
-                    "ToNodeID": 1,
-                    "Animation": "Spin",
-                    "Nickname": "Spin",
-                    "BasePoints": 0
+                    "_id": 0,
+                    "_input": -1,
+                    "_unitCost": 0,
+                    "_flipsLeadAnchor": false,
+                    "_defaultsToDark": false,
+                    "_toNodeID": 1,
+                    "_animation": "Spin",
+                    "_nickname": "Start",
+                    "_basePoints": 0
                 },
                 {
-                    "ID": 1,
-                    "Input": 0,
-                    "UnitCost": 0,
-                    "FlipsLeadAnchor": false,
-                    "DefaultsToDark": false,
-                    "ToNodeID": 1,
-                    "Animation": "Spin",
-                    "Nickname": "Spin",
-                    "BasePoints": 0
+                    "_id": 1,
+                    "_input": 0,
+                    "_unitCost": 0,
+                    "_flipsLeadAnchor": false,
+                    "_defaultsToDark": false,
+                    "_toNodeID": 1,
+                    "_animation": "Spin",
+                    "_nickname": "Spin",
+                    "_basePoints": 0
                 }
             ]
         },
         {
-            "ID": 1,
-            "Connections": [
+            "_id": 1,
+            "_connections": [
                 {
-                    "ID": 1,
-                    "Input": 0,
-                    "UnitCost": 0,
-                    "FlipsLeadAnchor": false,
-                    "DefaultsToDark": false,
-                    "ToNodeID": 1,
-                    "Animation": "Spin",
-                    "Nickname": "Spin",
-                    "BasePoints": 0
+                    "_id": 1,
+                    "_input": 0,
+                    "_unitCost": 0,
+                    "_flipsLeadAnchor": false,
+                    "_defaultsToDark": false,
+                    "_toNodeID": 1,
+                    "_animation": "Spin",
+                    "_nickname": "Spin",
+                    "_basePoints": 0
                 },
                 {
-                    "ID": 2,
-                    "Input": 1,
-                    "UnitCost": 0,
-                    "FlipsLeadAnchor": true,
-                    "DefaultsToDark": false,
-                    "ToNodeID": 2,
-                    "Animation": "Cast",
-                    "Nickname": "Cast",
-                    "BasePoints": 0
+                    "_id": 2,
+                    "_input": 1,
+                    "_unitCost": 0,
+                    "_flipsLeadAnchor": true,
+                    "_defaultsToDark": false,
+                    "_toNodeID": 2,
+                    "_animation": "Cast",
+                    "_nickname": "Cast",
+                    "_basePoints": 0
                 },
                 {
-                    "ID": 10,
-                    "Input": 14,
-                    "UnitCost": 1,
-                    "FlipsLeadAnchor": true,
-                    "DefaultsToDark": false,
-                    "ToNodeID": 2,
-                    "Animation": "Elbow",
-                    "Nickname": "Elbow Shot",
-                    "BasePoints": 5
+                    "_id": 10,
+                    "_input": 14,
+                    "_unitCost": 1,
+                    "_flipsLeadAnchor": true,
+                    "_defaultsToDark": false,
+                    "_toNodeID": 2,
+                    "_animation": "Elbow",
+                    "_nickname": "Elbow Shot",
+                    "_basePoints": 5
                 },
                 {
-                    "ID": 11,
-                    "Input": -2,
-                    "UnitCost": 1,
-                    "FlipsLeadAnchor": false,
-                    "DefaultsToDark": false,
-                    "ToNodeID": 2,
-                    "Animation": "Knee",
-                    "Nickname": "Knee Shot",
-                    "BasePoints": 5
+                    "_id": 11,
+                    "_input": -2,
+                    "_unitCost": 1,
+                    "_flipsLeadAnchor": false,
+                    "_defaultsToDark": false,
+                    "_toNodeID": 2,
+                    "_animation": "Knee",
+                    "_nickname": "Knee Shot",
+                    "_basePoints": 5
                 },
                 {
-                    "ID": 20,
-                    "Input": 12,
-                    "UnitCost": 1,
-                    "FlipsLeadAnchor": false,
-                    "DefaultsToDark": true,
-                    "ToNodeID": 10,
-                    "Animation": "Dragon",
-                    "Nickname": "Dragon",
-                    "BasePoints": 10
+                    "_id": 20,
+                    "_input": 12,
+                    "_unitCost": 1,
+                    "_flipsLeadAnchor": false,
+                    "_defaultsToDark": true,
+                    "_toNodeID": 10,
+                    "_animation": "Dragon",
+                    "_nickname": "Dragon",
+                    "_basePoints": 10
                 },
                 {
-                    "ID": 21,
-                    "Input": 11,
-                    "UnitCost": 1,
-                    "FlipsLeadAnchor": false,
-                    "DefaultsToDark": false,
-                    "ToNodeID": 11,
-                    "Animation": "Necklace",
-                    "Nickname": "Necklace",
-                    "BasePoints": 10
+                    "_id": 21,
+                    "_input": 11,
+                    "_unitCost": 1,
+                    "_flipsLeadAnchor": false,
+                    "_defaultsToDark": false,
+                    "_toNodeID": 11,
+                    "_animation": "Necklace",
+                    "_nickname": "Necklace",
+                    "_basePoints": 10
                 }
             ]
         },
         {
-            "ID": 2,
-            "Connections": [
+            "_id": 2,
+            "_connections": [
                 {
-                    "ID": 3,
-                    "Input": 0,
-                    "UnitCost": 0,
-                    "FlipsLeadAnchor": false,
-                    "DefaultsToDark": false,
-                    "ToNodeID": 3,
-                    "Animation": "Retrieve",
-                    "Nickname": "Retrieve",
-                    "BasePoints": 0
+                    "_id": 3,
+                    "_input": 0,
+                    "_unitCost": 0,
+                    "_flipsLeadAnchor": false,
+                    "_defaultsToDark": false,
+                    "_toNodeID": 3,
+                    "_animation": "Retrieve",
+                    "_nickname": "Retrieve",
+                    "_basePoints": 0
                 },
                 {
-                    "ID": 22,
-                    "Input": -2,
-                    "UnitCost": 1,
-                    "FlipsLeadAnchor": true,
-                    "DefaultsToDark": true,
-                    "ToNodeID": 12,
-                    "Animation": "Scorpion",
-                    "Nickname": "Scorpion",
-                    "BasePoints": 10
+                    "_id": 22,
+                    "_input": -2,
+                    "_unitCost": 1,
+                    "_flipsLeadAnchor": true,
+                    "_defaultsToDark": true,
+                    "_toNodeID": 12,
+                    "_animation": "Scorpion",
+                    "_nickname": "Scorpion",
+                    "_basePoints": 10
                 },
                 {
-                    "ID": 23,
-                    "Input": -2,
-                    "UnitCost": 1,
-                    "FlipsLeadAnchor": true,
-                    "DefaultsToDark": true,
-                    "ToNodeID": 13,
-                    "Animation": "Belt",
-                    "Nickname": "Belt",
-                    "BasePoints": 10
+                    "_id": 23,
+                    "_input": -2,
+                    "_unitCost": 1,
+                    "_flipsLeadAnchor": true,
+                    "_defaultsToDark": true,
+                    "_toNodeID": 13,
+                    "_animation": "Belt",
+                    "_nickname": "Belt",
+                    "_basePoints": 10
                 },
                 {
-                    "ID": 24,
-                    "Input": -2,
-                    "UnitCost": 2,
-                    "FlipsLeadAnchor": false,
-                    "DefaultsToDark": false,
-                    "ToNodeID": 14,
-                    "Animation": "Manacle",
-                    "Nickname": "Manacle",
-                    "BasePoints": 20
+                    "_id": 24,
+                    "_input": -2,
+                    "_unitCost": 2,
+                    "_flipsLeadAnchor": false,
+                    "_defaultsToDark": false,
+                    "_toNodeID": 14,
+                    "_animation": "Manacle",
+                    "_nickname": "Manacle",
+                    "_basePoints": 20
                 },
                 {
-                    "ID": 25,
-                    "Input": -2,
-                    "UnitCost": 2,
-                    "FlipsLeadAnchor": false,
-                    "DefaultsToDark": false,
-                    "ToNodeID": 15,
-                    "Animation": "Overlord",
-                    "Nickname": "Overlord",
-                    "BasePoints": 20
+                    "_id": 25,
+                    "_input": -2,
+                    "_unitCost": 2,
+                    "_flipsLeadAnchor": false,
+                    "_defaultsToDark": false,
+                    "_toNodeID": 15,
+                    "_animation": "Overlord",
+                    "_nickname": "Overlord",
+                    "_basePoints": 20
                 }
             ]
         },
         {
-            "ID": 3,
-            "Connections": [
+            "_id": 3,
+            "_connections": [
                 {
-                    "ID": 1,
-                    "Input": 0,
-                    "UnitCost": 0,
-                    "FlipsLeadAnchor": false,
-                    "DefaultsToDark": false,
-                    "ToNodeID": 1,
-                    "Animation": "Spin",
-                    "Nickname": "Spin",
-                    "BasePoints": 0
+                    "_id": 1,
+                    "_input": 0,
+                    "_unitCost": 0,
+                    "_flipsLeadAnchor": false,
+                    "_defaultsToDark": false,
+                    "_toNodeID": 1,
+                    "_animation": "Spin",
+                    "_nickname": "Spin",
+                    "_basePoints": 0
                 },
                 {
-                    "ID": 2,
-                    "Input": 1,
-                    "UnitCost": 0,
-                    "FlipsLeadAnchor": true,
-                    "DefaultsToDark": false,
-                    "ToNodeID": 2,
-                    "Animation": "Cast",
-                    "Nickname": "Cast",
-                    "BasePoints": 0
+                    "_id": 2,
+                    "_input": 1,
+                    "_unitCost": 0,
+                    "_flipsLeadAnchor": true,
+                    "_defaultsToDark": false,
+                    "_toNodeID": 2,
+                    "_animation": "Cast",
+                    "_nickname": "Cast",
+                    "_basePoints": 0
                 },
                 {
-                    "ID": 10,
-                    "Input": 14,
-                    "UnitCost": 1,
-                    "FlipsLeadAnchor": true,
-                    "DefaultsToDark": false,
-                    "ToNodeID": 2,
-                    "Animation": "Elbow",
-                    "Nickname": "Elbow Shot",
-                    "BasePoints": 5
+                    "_id": 10,
+                    "_input": 14,
+                    "_unitCost": 1,
+                    "_flipsLeadAnchor": true,
+                    "_defaultsToDark": false,
+                    "_toNodeID": 2,
+                    "_animation": "Elbow",
+                    "_nickname": "Elbow Shot",
+                    "_basePoints": 5
                 },
                 {
-                    "ID": 11,
-                    "Input": -2,
-                    "UnitCost": 1,
-                    "FlipsLeadAnchor": false,
-                    "DefaultsToDark": false,
-                    "ToNodeID": 2,
-                    "Animation": "Knee",
-                    "Nickname": "Knee Shot",
-                    "BasePoints": 5
+                    "_id": 11,
+                    "_input": -2,
+                    "_unitCost": 1,
+                    "_flipsLeadAnchor": false,
+                    "_defaultsToDark": false,
+                    "_toNodeID": 2,
+                    "_animation": "Knee",
+                    "_nickname": "Knee Shot",
+                    "_basePoints": 5
                 },
                 {
-                    "ID": 20,
-                    "Input": 12,
-                    "UnitCost": 1,
-                    "FlipsLeadAnchor": false,
-                    "DefaultsToDark": true,
-                    "ToNodeID": 10,
-                    "Animation": "Dragon",
-                    "Nickname": "Dragon",
-                    "BasePoints": 10
+                    "_id": 20,
+                    "_input": 12,
+                    "_unitCost": 1,
+                    "_flipsLeadAnchor": false,
+                    "_defaultsToDark": true,
+                    "_toNodeID": 10,
+                    "_animation": "Dragon",
+                    "_nickname": "Dragon",
+                    "_basePoints": 10
                 },
                 {
-                    "ID": 21,
-                    "Input": 11,
-                    "UnitCost": 1,
-                    "FlipsLeadAnchor": false,
-                    "DefaultsToDark": false,
-                    "ToNodeID": 11,
-                    "Animation": "Necklace",
-                    "Nickname": "Necklace",
-                    "BasePoints": 10
+                    "_id": 21,
+                    "_input": 11,
+                    "_unitCost": 1,
+                    "_flipsLeadAnchor": false,
+                    "_defaultsToDark": false,
+                    "_toNodeID": 11,
+                    "_animation": "Necklace",
+                    "_nickname": "Necklace",
+                    "_basePoints": 10
                 }
             ]
         },
         {
-            "ID": 10,
-            "Connections": [
+            "_id": 10,
+            "_connections": [
                 {
-                    "ID": 1,
-                    "Input": 0,
-                    "UnitCost": 0,
-                    "FlipsLeadAnchor": false,
-                    "DefaultsToDark": false,
-                    "ToNodeID": 1,
-                    "Animation": "Spin",
-                    "Nickname": "Spin",
-                    "BasePoints": 0
+                    "_id": 1,
+                    "_input": 0,
+                    "_unitCost": 0,
+                    "_flipsLeadAnchor": false,
+                    "_defaultsToDark": false,
+                    "_toNodeID": 1,
+                    "_animation": "Spin",
+                    "_nickname": "Spin",
+                    "_basePoints": 0
                 },
                 {
-                    "ID": 2,
-                    "Input": 1,
-                    "UnitCost": 0,
-                    "FlipsLeadAnchor": true,
-                    "DefaultsToDark": false,
-                    "ToNodeID": 2,
-                    "Animation": "Cast",
-                    "Nickname": "Cast",
-                    "BasePoints": 0
+                    "_id": 2,
+                    "_input": 1,
+                    "_unitCost": 0,
+                    "_flipsLeadAnchor": true,
+                    "_defaultsToDark": false,
+                    "_toNodeID": 2,
+                    "_animation": "Cast",
+                    "_nickname": "Cast",
+                    "_basePoints": 0
                 },
                 {
-                    "ID": 10,
-                    "Input": 14,
-                    "UnitCost": 1,
-                    "FlipsLeadAnchor": true,
-                    "DefaultsToDark": false,
-                    "ToNodeID": 2,
-                    "Animation": "Elbow",
-                    "Nickname": "Elbow Shot",
-                    "BasePoints": 5
+                    "_id": 10,
+                    "_input": 14,
+                    "_unitCost": 1,
+                    "_flipsLeadAnchor": true,
+                    "_defaultsToDark": false,
+                    "_toNodeID": 2,
+                    "_animation": "Elbow",
+                    "_nickname": "Elbow Shot",
+                    "_basePoints": 5
                 },
                 {
-                    "ID": 11,
-                    "Input": -2,
-                    "UnitCost": 1,
-                    "FlipsLeadAnchor": false,
-                    "DefaultsToDark": false,
-                    "ToNodeID": 2,
-                    "Animation": "Knee",
-                    "Nickname": "Knee Shot",
-                    "BasePoints": 5
+                    "_id": 11,
+                    "_input": -2,
+                    "_unitCost": 1,
+                    "_flipsLeadAnchor": false,
+                    "_defaultsToDark": false,
+                    "_toNodeID": 2,
+                    "_animation": "Knee",
+                    "_nickname": "Knee Shot",
+                    "_basePoints": 5
                 },
                 {
-                    "ID": 21,
-                    "Input": 11,
-                    "UnitCost": 1,
-                    "FlipsLeadAnchor": false,
-                    "DefaultsToDark": false,
-                    "ToNodeID": 11,
-                    "Animation": "Necklace",
-                    "Nickname": "Necklace",
-                    "BasePoints": 10
+                    "_id": 21,
+                    "_input": 11,
+                    "_unitCost": 1,
+                    "_flipsLeadAnchor": false,
+                    "_defaultsToDark": false,
+                    "_toNodeID": 11,
+                    "_animation": "Necklace",
+                    "_nickname": "Necklace",
+                    "_basePoints": 10
                 },
                 {
-                    "ID": 15,
-                    "Input": -2,
-                    "UnitCost": 0,
-                    "FlipsLeadAnchor": false,
-                    "DefaultsToDark": true,
-                    "ToNodeID": 2,
-                    "Animation": "",
-                    "Nickname": "Dragon Shot",
-                    "BasePoints": 10
+                    "_id": 15,
+                    "_input": -2,
+                    "_unitCost": 0,
+                    "_flipsLeadAnchor": false,
+                    "_defaultsToDark": true,
+                    "_toNodeID": 2,
+                    "_animation": "",
+                    "_nickname": "Dragon Shot",
+                    "_basePoints": 10
                 }
             ]
         },
         {
-            "ID": 20,
-            "Connections": [
+            "_id": 20,
+            "_connections": [
                 {
-                    "ID": 1,
-                    "Input": 0,
-                    "UnitCost": 0,
-                    "FlipsLeadAnchor": false,
-                    "DefaultsToDark": false,
-                    "ToNodeID": 1,
-                    "Animation": "Spin",
-                    "Nickname": "Spin",
-                    "BasePoints": 0
+                    "_id": 1,
+                    "_input": 0,
+                    "_unitCost": 0,
+                    "_flipsLeadAnchor": false,
+                    "_defaultsToDark": false,
+                    "_toNodeID": 1,
+                    "_animation": "Spin",
+                    "_nickname": "Spin",
+                    "_basePoints": 0
                 },
                 {
-                    "ID": 2,
-                    "Input": 1,
-                    "UnitCost": 0,
-                    "FlipsLeadAnchor": true,
-                    "DefaultsToDark": false,
-                    "ToNodeID": 2,
-                    "Animation": "Cast",
-                    "Nickname": "Cast",
-                    "BasePoints": 0
+                    "_id": 2,
+                    "_input": 1,
+                    "_unitCost": 0,
+                    "_flipsLeadAnchor": true,
+                    "_defaultsToDark": false,
+                    "_toNodeID": 2,
+                    "_animation": "Cast",
+                    "_nickname": "Cast",
+                    "_basePoints": 0
                 },
                 {
-                    "ID": 10,
-                    "Input": 14,
-                    "UnitCost": 1,
-                    "FlipsLeadAnchor": true,
-                    "DefaultsToDark": false,
-                    "ToNodeID": 2,
-                    "Animation": "Elbow",
-                    "Nickname": "Elbow Shot",
-                    "BasePoints": 5
+                    "_id": 10,
+                    "_input": 14,
+                    "_unitCost": 1,
+                    "_flipsLeadAnchor": true,
+                    "_defaultsToDark": false,
+                    "_toNodeID": 2,
+                    "_animation": "Elbow",
+                    "_nickname": "Elbow Shot",
+                    "_basePoints": 5
                 },
                 {
-                    "ID": 11,
-                    "Input": -2,
-                    "UnitCost": 1,
-                    "FlipsLeadAnchor": false,
-                    "DefaultsToDark": false,
-                    "ToNodeID": 2,
-                    "Animation": "Knee",
-                    "Nickname": "Knee Shot",
-                    "BasePoints": 5
+                    "_id": 11,
+                    "_input": -2,
+                    "_unitCost": 1,
+                    "_flipsLeadAnchor": false,
+                    "_defaultsToDark": false,
+                    "_toNodeID": 2,
+                    "_animation": "Knee",
+                    "_nickname": "Knee Shot",
+                    "_basePoints": 5
                 },
                 {
-                    "ID": 21,
-                    "Input": 11,
-                    "UnitCost": 1,
-                    "FlipsLeadAnchor": false,
-                    "DefaultsToDark": false,
-                    "ToNodeID": 11,
-                    "Animation": "Necklace",
-                    "Nickname": "Necklace",
-                    "BasePoints": 10
+                    "_id": 21,
+                    "_input": 11,
+                    "_unitCost": 1,
+                    "_flipsLeadAnchor": false,
+                    "_defaultsToDark": false,
+                    "_toNodeID": 11,
+                    "_animation": "Necklace",
+                    "_nickname": "Necklace",
+                    "_basePoints": 10
                 },
                 {
-                    "ID": 15,
-                    "Input": -2,
-                    "UnitCost": 0,
-                    "FlipsLeadAnchor": false,
-                    "DefaultsToDark": true,
-                    "ToNodeID": 2,
-                    "Animation": "",
-                    "Nickname": "Dragon Shot",
-                    "BasePoints": 10
+                    "_id": 15,
+                    "_input": -2,
+                    "_unitCost": 0,
+                    "_flipsLeadAnchor": false,
+                    "_defaultsToDark": true,
+                    "_toNodeID": 2,
+                    "_animation": "",
+                    "_nickname": "Dragon Shot",
+                    "_basePoints": 10
                 }
             ]
         },
         {
-            "ID": 11,
-            "Connections": [
+            "_id": 11,
+            "_connections": [
                 {
-                    "ID": 1,
-                    "Input": 0,
-                    "UnitCost": 0,
-                    "FlipsLeadAnchor": false,
-                    "DefaultsToDark": false,
-                    "ToNodeID": 1,
-                    "Animation": "Spin",
-                    "Nickname": "Spin",
-                    "BasePoints": 0
+                    "_id": 1,
+                    "_input": 0,
+                    "_unitCost": 0,
+                    "_flipsLeadAnchor": false,
+                    "_defaultsToDark": false,
+                    "_toNodeID": 1,
+                    "_animation": "Spin",
+                    "_nickname": "Spin",
+                    "_basePoints": 0
                 },
                 {
-                    "ID": 2,
-                    "Input": 1,
-                    "UnitCost": 0,
-                    "FlipsLeadAnchor": true,
-                    "DefaultsToDark": false,
-                    "ToNodeID": 2,
-                    "Animation": "Cast",
-                    "Nickname": "Cast",
-                    "BasePoints": 0
+                    "_id": 2,
+                    "_input": 1,
+                    "_unitCost": 0,
+                    "_flipsLeadAnchor": true,
+                    "_defaultsToDark": false,
+                    "_toNodeID": 2,
+                    "_animation": "Cast",
+                    "_nickname": "Cast",
+                    "_basePoints": 0
                 },
                 {
-                    "ID": 10,
-                    "Input": 14,
-                    "UnitCost": 1,
-                    "FlipsLeadAnchor": true,
-                    "DefaultsToDark": false,
-                    "ToNodeID": 2,
-                    "Animation": "Elbow",
-                    "Nickname": "Elbow Shot",
-                    "BasePoints": 5
+                    "_id": 10,
+                    "_input": 14,
+                    "_unitCost": 1,
+                    "_flipsLeadAnchor": true,
+                    "_defaultsToDark": false,
+                    "_toNodeID": 2,
+                    "_animation": "Elbow",
+                    "_nickname": "Elbow Shot",
+                    "_basePoints": 5
                 },
                 {
-                    "ID": 11,
-                    "Input": -2,
-                    "UnitCost": 1,
-                    "FlipsLeadAnchor": false,
-                    "DefaultsToDark": false,
-                    "ToNodeID": 2,
-                    "Animation": "Knee",
-                    "Nickname": "Knee Shot",
-                    "BasePoints": 5
+                    "_id": 11,
+                    "_input": -2,
+                    "_unitCost": 1,
+                    "_flipsLeadAnchor": false,
+                    "_defaultsToDark": false,
+                    "_toNodeID": 2,
+                    "_animation": "Knee",
+                    "_nickname": "Knee Shot",
+                    "_basePoints": 5
                 },
                 {
-                    "ID": 21,
-                    "Input": 11,
-                    "UnitCost": 1,
-                    "FlipsLeadAnchor": false,
-                    "DefaultsToDark": false,
-                    "ToNodeID": 11,
-                    "Animation": "Necklace",
-                    "Nickname": "Necklace",
-                    "BasePoints": 10
+                    "_id": 21,
+                    "_input": 11,
+                    "_unitCost": 1,
+                    "_flipsLeadAnchor": false,
+                    "_defaultsToDark": false,
+                    "_toNodeID": 11,
+                    "_animation": "Necklace",
+                    "_nickname": "Necklace",
+                    "_basePoints": 10
                 },
                 {
-                    "ID": 16,
-                    "Input": -2,
-                    "UnitCost": 0,
-                    "FlipsLeadAnchor": false,
-                    "DefaultsToDark": false,
-                    "ToNodeID": 2,
-                    "Animation": "",
-                    "Nickname": "Neck Shot",
-                    "BasePoints": 10
+                    "_id": 16,
+                    "_input": -2,
+                    "_unitCost": 0,
+                    "_flipsLeadAnchor": false,
+                    "_defaultsToDark": false,
+                    "_toNodeID": 2,
+                    "_animation": "",
+                    "_nickname": "Neck Shot",
+                    "_basePoints": 10
                 }
             ]
         },
         {
-            "ID": 21,
-            "Connections": [
+            "_id": 21,
+            "_connections": [
                 {
-                    "ID": 1,
-                    "Input": 0,
-                    "UnitCost": 0,
-                    "FlipsLeadAnchor": false,
-                    "DefaultsToDark": false,
-                    "ToNodeID": 1,
-                    "Animation": "Spin",
-                    "Nickname": "Spin",
-                    "BasePoints": 0
+                    "_id": 1,
+                    "_input": 0,
+                    "_unitCost": 0,
+                    "_flipsLeadAnchor": false,
+                    "_defaultsToDark": false,
+                    "_toNodeID": 1,
+                    "_animation": "Spin",
+                    "_nickname": "Spin",
+                    "_basePoints": 0
                 },
                 {
-                    "ID": 2,
-                    "Input": 1,
-                    "UnitCost": 0,
-                    "FlipsLeadAnchor": true,
-                    "DefaultsToDark": false,
-                    "ToNodeID": 2,
-                    "Animation": "Cast",
-                    "Nickname": "Cast",
-                    "BasePoints": 0
+                    "_id": 2,
+                    "_input": 1,
+                    "_unitCost": 0,
+                    "_flipsLeadAnchor": true,
+                    "_defaultsToDark": false,
+                    "_toNodeID": 2,
+                    "_animation": "Cast",
+                    "_nickname": "Cast",
+                    "_basePoints": 0
                 },
                 {
-                    "ID": 10,
-                    "Input": 14,
-                    "UnitCost": 1,
-                    "FlipsLeadAnchor": true,
-                    "DefaultsToDark": false,
-                    "ToNodeID": 2,
-                    "Animation": "Elbow",
-                    "Nickname": "Elbow Shot",
-                    "BasePoints": 5
+                    "_id": 10,
+                    "_input": 14,
+                    "_unitCost": 1,
+                    "_flipsLeadAnchor": true,
+                    "_defaultsToDark": false,
+                    "_toNodeID": 2,
+                    "_animation": "Elbow",
+                    "_nickname": "Elbow Shot",
+                    "_basePoints": 5
                 },
                 {
-                    "ID": 11,
-                    "Input": -2,
-                    "UnitCost": 1,
-                    "FlipsLeadAnchor": false,
-                    "DefaultsToDark": false,
-                    "ToNodeID": 2,
-                    "Animation": "Knee",
-                    "Nickname": "Knee Shot",
-                    "BasePoints": 5
+                    "_id": 11,
+                    "_input": -2,
+                    "_unitCost": 1,
+                    "_flipsLeadAnchor": false,
+                    "_defaultsToDark": false,
+                    "_toNodeID": 2,
+                    "_animation": "Knee",
+                    "_nickname": "Knee Shot",
+                    "_basePoints": 5
                 },
                 {
-                    "ID": 21,
-                    "Input": 11,
-                    "UnitCost": 1,
-                    "FlipsLeadAnchor": false,
-                    "DefaultsToDark": false,
-                    "ToNodeID": 11,
-                    "Animation": "Necklace",
-                    "Nickname": "Necklace",
-                    "BasePoints": 10
+                    "_id": 21,
+                    "_input": 11,
+                    "_unitCost": 1,
+                    "_flipsLeadAnchor": false,
+                    "_defaultsToDark": false,
+                    "_toNodeID": 11,
+                    "_animation": "Necklace",
+                    "_nickname": "Necklace",
+                    "_basePoints": 10
                 },
                 {
-                    "ID": 16,
-                    "Input": -2,
-                    "UnitCost": 0,
-                    "FlipsLeadAnchor": false,
-                    "DefaultsToDark": false,
-                    "ToNodeID": 2,
-                    "Animation": "",
-                    "Nickname": "Neck Shot",
-                    "BasePoints": 10
+                    "_id": 16,
+                    "_input": -2,
+                    "_unitCost": 0,
+                    "_flipsLeadAnchor": false,
+                    "_defaultsToDark": false,
+                    "_toNodeID": 2,
+                    "_animation": "",
+                    "_nickname": "Neck Shot",
+                    "_basePoints": 10
                 }
             ]
         },
         {
-            "ID": 12,
-            "Connections": [
+            "_id": 12,
+            "_connections": [
                 {
-                    "ID": 1,
-                    "Input": 0,
-                    "UnitCost": 0,
-                    "FlipsLeadAnchor": false,
-                    "DefaultsToDark": false,
-                    "ToNodeID": 1,
-                    "Animation": "Spin",
-                    "Nickname": "Spin",
-                    "BasePoints": 0
+                    "_id": 1,
+                    "_input": 0,
+                    "_unitCost": 0,
+                    "_flipsLeadAnchor": false,
+                    "_defaultsToDark": false,
+                    "_toNodeID": 1,
+                    "_animation": "Spin",
+                    "_nickname": "Spin",
+                    "_basePoints": 0
                 }
             ]
         },
         {
-            "ID": 13,
-            "Connections": [
+            "_id": 13,
+            "_connections": [
                 {
-                    "ID": 1,
-                    "Input": 0,
-                    "UnitCost": 0,
-                    "FlipsLeadAnchor": false,
-                    "DefaultsToDark": false,
-                    "ToNodeID": 1,
-                    "Animation": "Spin",
-                    "Nickname": "Spin",
-                    "BasePoints": 0
+                    "_id": 1,
+                    "_input": 0,
+                    "_unitCost": 0,
+                    "_flipsLeadAnchor": false,
+                    "_defaultsToDark": false,
+                    "_toNodeID": 1,
+                    "_animation": "Spin",
+                    "_nickname": "Spin",
+                    "_basePoints": 0
                 }
             ]
         },
         {
-            "ID": 14,
-            "Connections": []
+            "_id": 14,
+            "_connections": []
         },
         {
-            "ID": 15,
-            "Connections": []
+            "_id": 15,
+            "_connections": []
         },
         {
-            "ID": 4,
-            "Connections": [
+            "_id": 4,
+            "_connections": [
                 {
-                    "ID": 5,
-                    "Input": 2,
-                    "UnitCost": 0,
-                    "FlipsLeadAnchor": false,
-                    "DefaultsToDark": false,
-                    "ToNodeID": -1,
-                    "Animation": "Unstuck",
-                    "Nickname": "Unstuck",
-                    "BasePoints": 0
+                    "_id": 5,
+                    "_input": 2,
+                    "_unitCost": 0,
+                    "_flipsLeadAnchor": false,
+                    "_defaultsToDark": false,
+                    "_toNodeID": -1,
+                    "_animation": "Unstuck",
+                    "_nickname": "Unstuck",
+                    "_basePoints": 0
                 },
                 {
-                    "ID": 4,
-                    "Input": 1,
-                    "UnitCost": 0,
-                    "FlipsLeadAnchor": false,
-                    "DefaultsToDark": false,
-                    "ToNodeID": 2,
-                    "Animation": "Throw",
-                    "Nickname": "Throw",
-                    "BasePoints": 0
+                    "_id": 4,
+                    "_input": 1,
+                    "_unitCost": 0,
+                    "_flipsLeadAnchor": false,
+                    "_defaultsToDark": false,
+                    "_toNodeID": 2,
+                    "_animation": "Throw",
+                    "_nickname": "Throw",
+                    "_basePoints": 0
                 }
             ]
         }
